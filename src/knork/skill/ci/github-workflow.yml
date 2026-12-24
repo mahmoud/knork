@@ -1,0 +1,81 @@
+# knork sync workflow template.
+#
+# 1. Copy this file to .github/workflows/knork-sync.yml.
+# 2. Replace <name> with the directory under .knork/ and <max_run_usd>
+#    with the value of [policy.limits].max_run_usd in its SCOPE.md.
+# 3. The skill must be in the repo: run `knork setup --repo` once and
+#    commit .agents/skills/knork. The prompt below names its SKILL.md, so
+#    it works whether or not the agent CLI discovers that directory.
+# 4. Add the repository secret ANTHROPIC_API_KEY.
+#
+# Oracle isolation: with `oracle_isolated = true` in [verify], the
+# upstream runs only in a job that holds no secrets. This job holds
+# ANTHROPIC_API_KEY, so it must not install or import the upstream
+# package. A differential run that installs the upstream belongs in a
+# separate job without ANTHROPIC_API_KEY.
+#
+# The run opens one pull request. It does not enable auto-merge; the sync
+# summary says whether the run qualifies for it.
+
+name: knork sync
+
+on:
+  schedule:
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install knork
+        run: pip install knork
+
+      # install the toolchains your `tools/` need (the commands under [tools] and [[measure]] in SCOPE.md)
+
+      - uses: actions/setup-node@v4
+
+      - name: Install the agent CLI
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Set the commit identity
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Sync
+        env:
+          KNORK_CI: "1"
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          claude -p "Use the knork skill (.agents/skills/knork/SKILL.md) in sync mode for .knork/<name>." \
+            --max-budget-usd <max_run_usd> \
+            --permission-mode acceptEdits \
+            --allowedTools "Bash Read Edit Write Glob Grep"
+
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "knork sync: state files"
+          fi
+          if [ "$(git rev-list --count "${{ github.sha }}..HEAD")" -gt 0 ]; then
+            git switch -c "knork/sync-${{ github.run_id }}"
+            git push -u origin "knork/sync-${{ github.run_id }}"
+            gh pr create --fill --base "${{ github.ref_name }}"
+          fi

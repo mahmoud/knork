@@ -1,0 +1,277 @@
+{
+  "upstream": "bq",
+  "against": "a866503e4e1851248dd8343de9f64a474f81cb78",
+  "head": "8316d9248ffbdc6208892f1edc46b8baed2d69c1",
+  "dirty": false,
+  "counts": {
+    "identical": 46,
+    "modified": 8,
+    "removed": 5,
+    "added": 11
+  },
+  "files": [
+    {
+      "path": "bq/app.py",
+      "state": "modified",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": {
+        "added": 260,
+        "removed": 154
+      },
+      "divergences": []
+    },
+    {
+      "path": "bq/config.py",
+      "state": "modified",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": {
+        "added": 3,
+        "removed": 3
+      },
+      "divergences": []
+    },
+    {
+      "path": "bq/services/dispatch.py",
+      "state": "modified",
+      "capabilities": [
+        "dispatch"
+      ],
+      "lines": {
+        "added": 5,
+        "removed": 4
+      },
+      "divergences": []
+    },
+    {
+      "path": "tests/acceptance/fixtures/custom_models.py",
+      "state": "added",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": null,
+      "divergences": []
+    },
+    {
+      "path": "tests/acceptance/fixtures/thread_processors.py",
+      "state": "modified",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": {
+        "added": 71,
+        "removed": 1
+      },
+      "divergences": []
+    },
+    {
+      "path": "tests/acceptance/helpers.py",
+      "state": "added",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": null,
+      "divergences": []
+    },
+    {
+      "path": "tests/acceptance/invariants.py",
+      "state": "added",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": null,
+      "divergences": []
+    },
+    {
+      "path": "tests/acceptance/test_batch_and_wait_issue.py",
+      "state": "removed",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": null,
+      "divergences": []
+    },
+    {
+      "path": "tests/acceptance/test_cli.py",
+      "state": "added",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": null,
+      "divergences": []
+    },
+    {
+      "path": "tests/acceptance/test_crash_recovery.py",
+      "state": "added",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": null,
+      "divergences": []
+    },
+    {
+      "path": "tests/acceptance/test_custom_models.py",
+      "state": "added",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": null,
+      "divergences": []
+    },
+    {
+      "path": "tests/acceptance/test_process_cmd.py",
+      "state": "modified",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": {
+        "added": 2,
+        "removed": 2
+      },
+      "divergences": []
+    },
+    {
+      "path": "tests/acceptance/test_realistic_integration.py",
+      "state": "removed",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": null,
+      "divergences": []
+    },
+    {
+      "path": "tests/acceptance/test_thread_executor.py",
+      "state": "removed",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": null,
+      "divergences": []
+    },
+    {
+      "path": "tests/acceptance/test_thread_executor_edge_cases.py",
+      "state": "modified",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": {
+        "added": 6,
+        "removed": 10
+      },
+      "divergences": []
+    },
+    {
+      "path": "tests/acceptance/test_torture.py",
+      "state": "added",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": null,
+      "divergences": []
+    },
+    {
+      "path": "tests/acceptance/test_worker_lifecycle.py",
+      "state": "added",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": null,
+      "divergences": []
+    },
+    {
+      "path": "tests/acceptance/test_worker_threaded.py",
+      "state": "added",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": null,
+      "divergences": []
+    },
+    {
+      "path": "tests/conftest.py",
+      "state": "modified",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": {
+        "added": 70,
+        "removed": 0
+      },
+      "divergences": []
+    },
+    {
+      "path": "tests/unit/services/test_dispatch_interleaving.py",
+      "state": "added",
+      "capabilities": [
+        "dispatch"
+      ],
+      "lines": null,
+      "divergences": []
+    },
+    {
+      "path": "tests/unit/services/test_dispatch_service.py",
+      "state": "modified",
+      "capabilities": [
+        "dispatch"
+      ],
+      "lines": {
+        "added": 29,
+        "removed": 0
+      },
+      "divergences": []
+    },
+    {
+      "path": "tests/unit/test_engine_config.py",
+      "state": "added",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": null,
+      "divergences": []
+    },
+    {
+      "path": "tests/unit/test_thread_executor.py",
+      "state": "removed",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": null,
+      "divergences": []
+    },
+    {
+      "path": "tests/unit/test_thread_executor_advanced.py",
+      "state": "removed",
+      "capabilities": [
+        "worker"
+      ],
+      "lines": null,
+      "divergences": []
+    }
+  ],
+  "capabilities": [
+    {
+      "capability": "worker",
+      "identical": 21,
+      "modified": 6,
+      "removed": 5,
+      "added": 10
+    },
+    {
+      "capability": "dispatch",
+      "identical": 5,
+      "modified": 2,
+      "removed": 0,
+      "added": 1
+    },
+    {
+      "capability": "processors",
+      "identical": 15,
+      "modified": 0,
+      "removed": 0,
+      "added": 0
+    }
+  ]
+}

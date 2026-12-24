@@ -1,0 +1,1799 @@
+interactions:
+- request:
+    body: '{"package": {"name": "litellm", "ecosystem": "PyPI"}, "version": "1.113.3"}'
+    headers:
+      Connection:
+      - close
+      Content-Length:
+      - '75'
+      Content-Type:
+      - application/json
+      Host:
+      - api.osv.dev
+      User-Agent:
+      - Python-urllib/3.14
+    method: POST
+    uri: https://api.osv.dev/v1/query
+  response:
+    body:
+      string: '{}'
+    headers:
+      Connection:
+      - close
+      alt-svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      content-type:
+      - application/json
+      date:
+      - Thu, 17 Dec 2026 21:20:18 GMT
+      grpc-message:
+      - ''
+      grpc-status:
+      - '0'
+      server:
+      - Google Frontend
+      traceparent:
+      - 00-71a95af1266b2008757c208b8d1650c8-5175779f8d3cf777-00
+      x-cloud-trace-context:
+      - 71a95af1266b2008757c208b8d1650c8/5869729216500397943
+      x-envoy-decorator-operation:
+      - ingress QueryAffected
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"package": {"name": "litellm", "ecosystem": "PyPI"}}'
+    headers:
+      Connection:
+      - close
+      Content-Length:
+      - '53'
+      Content-Type:
+      - application/json
+      Host:
+      - api.osv.dev
+      User-Agent:
+      - Python-urllib/3.14
+    method: POST
+    uri: https://api.osv.dev/v1/query
+  response:
+    body:
+      string: '{"vulns": [{"id": "GHSA-3cv6-jpf6-8222", "summary": "LiteLLM: Authenticated
+        SSRF and provider-credential exfiltration via unvalidated request-body routing
+        parameters", "details": "### Impact\n\nAny authenticated LiteLLM proxy user
+        could redirect an outbound provider call to a destination they control and
+        cause the proxy to send its own configured provider credentials to that destination.
+        The proxy''s request-body validation was a denylist that did not cover every
+        sensitive parameter and did not inspect parameters nested inside other request
+        fields, so a caller could supply a routing or credential value that the proxy
+        applied without clearing the operator''s stored key. Any authenticated user
+        could therefore exfiltrate the operator''s upstream provider credentials and
+        other configured secrets, and perform Server-Side Request Forgery against
+        internal services reachable from the proxy.\n\n### Patches\n\nFixed in 1.96.2,
+        1.95.1, 1.94.3, 1.93.2, 1.92.2, 1.91.5, 1.90.7, 1.89.7, and 1.88.6.\n\n###
+        Workarounds\n\nSet `general_settings.allow_client_side_credentials` to `false`
+        so callers cannot override connection parameters, restrict proxy keys to trusted
+        callers, and block the affected parameters (`api_base`, `base_url`, `model_list`,
+        `fallbacks`, provider credential fields) at a reverse proxy or API gateway.",
+        "aliases": ["CVE-2026-84377", "PYSEC-2026-4066"], "modified": "2026-10-01T17:55:39.952052915Z",
+        "published": "2026-09-30T21:11:25Z", "references": [{"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/security/advisories/GHSA-3cv6-jpf6-8222"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84377"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/36011"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/pull/36314"}, {"type": "WEB",
+        "url": "https://github.com/BerriAI/litellm/pull/36494"}, {"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/commit/473f72e63a9777d793fbbf57194d8ec4fb97bc1b"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/820f247a6abba55cd87d130bef7bba7be3b29d37"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/c898d341c02299cf2506d0d8e84cc67953043593"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"}]},
+        {"id": "GHSA-3xr8-qfvj-9p9j", "summary": "Arbitrary file deletion in litellm",
+        "details": "BerriAI''s litellm, in its latest version, is vulnerable to arbitrary
+        file deletion due to improper input validation on the `/audio/transcriptions`
+        endpoint. An attacker can exploit this vulnerability by sending a specially
+        crafted request that includes a file path to the server, which then deletes
+        the specified file without proper authorization or validation. This vulnerability
+        is present in the code where `os.remove(file.filename)` is used to delete
+        a file, allowing any user to delete critical files on the server such as SSH
+        keys, SQLite databases, or configuration files. ", "aliases": ["CVE-2024-4888",
+        "PYSEC-2026-1540"], "modified": "2026-09-10T03:49:18.835971080Z", "published":
+        "2024-06-06T21:30:37Z", "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-4888"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/3193"}, {"type":
+        "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type": "WEB", "url":
+        "https://huntr.com/bounties/48461d89-cf13-4ad3-a43e-0d37da08fc6c"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:H"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N"}]},
+        {"id": "GHSA-46cm-pfwv-cgf8", "summary": "LiteLLM has Server-Side Template
+        Injection vulnerability in /completions endpoint", "details": "BerriAI/litellm
+        is vulnerable to Server-Side Template Injection (SSTI) via the `/completions`
+        endpoint. The vulnerability arises from the `hf_chat_template` method processing
+        the `chat_template` parameter from the `tokenizer_config.json` file through
+        the Jinja template engine without proper sanitization. Attackers can exploit
+        this by crafting malicious `tokenizer_config.json` files that execute arbitrary
+        code on the server.", "aliases": ["CVE-2024-2952", "PYSEC-2026-387"], "modified":
+        "2026-09-10T03:50:11.252627712Z", "published": "2024-04-10T18:30:48Z", "references":
+        [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-2952"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/issues/2949"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/2941"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/commit/8a1cdc901708b07b7ff4eca20f9cb0f1f0e8d0b3"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/blob/0d803e13798db40aa7463e64a6bafaee386424f5/litellm/proxy/proxy_server.py#L2087"},
+        {"type": "ADVISORY", "url": "https://github.com/advisories/GHSA-46cm-pfwv-cgf8"},
+        {"type": "WEB", "url": "https://github.com/pypa/advisory-database/tree/main/vulns/litellm/PYSEC-2026-387.yaml"},
+        {"type": "WEB", "url": "https://huntr.com/bounties/a9e0a164-6de0-43a4-a640-0cbfb54220a4"},
+        {"type": "WEB", "url": "https://pypi.org/project/litellm"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"}]},
+        {"id": "GHSA-4g5m-c9r5-49xf", "summary": "LiteLLM: Local file read via request-supplied
+        OIDC file references", "details": "### Impact\n\nLiteLLM''s `/health/test_connection`
+        endpoint resolved request-supplied environment and OIDC file references in
+        `litellm_params`. A proxy administrator, or another privileged caller with
+        permission to test model connections, could cause LiteLLM to read files from
+        the local filesystem via an `oidc/file/` reference.\n\nBecause exploitation
+        requires privileged proxy access, this is treated as a defense-in-depth issue
+        rather than a cross-tenant privilege bypass.\n\n### Patches\n\nThe issue is
+        fixed in `1.83.10-stable`.\n\nLiteLLM recommend upgrading to `1.83.10-stable`
+        or later.\n\n### Workarounds\n\nRestrict `/health/test_connection` access
+        to trusted administrators only.", "aliases": ["CVE-2026-59819", "PYSEC-2026-3476"],
+        "modified": "2026-09-10T03:51:10.285552912Z", "published": "2026-07-22T22:38:04Z",
+        "references": [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-4g5m-c9r5-49xf"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59819"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/25592"}, {"type":
+        "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/releases/tag/v1.83.10-stable"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"}]},
+        {"id": "GHSA-4jcj-7x88-m979", "summary": "LiteLLM: MCP Proxy Has Improper
+        Authentication", "details": "A weakness has been identified in BerriAI litellm
+        up to 1.59.8. Affected is the function UserAPIKeyAuth of the file litellm/proxy/_experimental/mcp_server/auth/user_api_key_auth_mcp.py
+        of the component MCP Proxy. Executing a manipulation can lead to improper
+        authentication. The attack may be launched remotely. The exploit has been
+        made available to the public and could be used for attacks. The vendor was
+        contacted early about this disclosure.", "aliases": ["CVE-2026-12773", "PYSEC-2026-4067"],
+        "modified": "2026-10-01T17:55:39.243118326Z", "published": "2026-06-21T06:32:07Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12773"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/73869f0faf7d11ee21adcb5f91b8c33a340b6c2c"},
+        {"type": "WEB", "url": "https://access.redhat.com/security/cve/CVE-2026-12773"},
+        {"type": "WEB", "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2491112"},
+        {"type": "WEB", "url": "https://gist.github.com/YLChen-007/3cfaad10a69d7a15e4d4d458cb53309e"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-12773.json"},
+        {"type": "WEB", "url": "https://vuldb.com/cve/CVE-2026-12773"}, {"type": "WEB",
+        "url": "https://vuldb.com/submit/811282"}, {"type": "WEB", "url": "https://vuldb.com/vuln/372515"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372515/cti"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "GHSA-4xpc-pv4p-pm3w", "summary": "LiteLLM: Authentication Bypass via
+        Host Header Injection", "details": "### Impact\n\nA Host-header parsing flaw
+        in the LiteLLM proxy could, under specific conditions, allow unauthenticated
+        access to protected management routes.\n\nThe auth layer derived the effective
+        route from `request.url.path` in `litellm/proxy/auth/auth_utils.py::get_request_route()`,
+        which Starlette reconstructs from the `Host` header. A crafted `Host` could
+        therefore make the auth gate evaluate a different route from the one FastAPI
+        dispatched.\n\n**Most deployments are not affected.** The bypass is blocked
+        by any upstream layer that validates or normalizes `Host`, such as:\n\n- a
+        CDN or WAF, such as Cloudflare\n- a reverse proxy with `server_name` allowlists\n-
+        a host-based load balancer\n\n**LiteLLM Cloud customers are not affected.**\n\n###
+        Patches\n\nFixed in **`1.84.0`**. Upgrade to `1.84.0` or later. No configuration
+        change is required.\n\n### Workarounds\n\nIf upgrading is not immediately
+        possible, place the proxy behind an upstream component that validates or normalizes
+        the `Host` header before forwarding (a CDN/WAF, a reverse proxy with explicit
+        `server_name` allowlists, or a cloud load balancer with host-based routing
+        rules), or otherwise restrict network access to the proxy listener.\n\n###
+        References\n\n- Patched release: [`v1.84.0`](https://github.com/BerriAI/litellm/releases/tag/v1.84.0)\n\n**Discovery
+        Credit**: Le The Thang (KCSC) and Kim Ngoc Chung (One Mount Group)", "aliases":
+        ["CVE-2026-49468", "PYSEC-2026-388"], "modified": "2026-09-10T03:50:48.301716737Z",
+        "published": "2026-06-16T23:38:26Z", "references": [{"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/security/advisories/GHSA-4xpc-pv4p-pm3w"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-49468"},
+        {"type": "WEB", "url": "https://access.redhat.com/security/cve/CVE-2026-49468"},
+        {"type": "WEB", "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2491520"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.84.0"},
+        {"type": "ADVISORY", "url": "https://github.com/advisories/GHSA-4xpc-pv4p-pm3w"},
+        {"type": "WEB", "url": "https://github.com/pypa/advisory-database/tree/main/vulns/litellm/PYSEC-2026-388.yaml"},
+        {"type": "WEB", "url": "https://pypi.org/project/litellm"}, {"type": "WEB",
+        "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-49468.json"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H"}]},
+        {"id": "GHSA-53gh-p8jc-7rg8", "summary": "LiteLLM Vulnerable to Remote Code
+        Execution (RCE)", "details": "BerriAI/litellm version 1.40.12 contains a vulnerability
+        that allows remote code execution. The issue exists in the handling of the
+        ''post_call_rules'' configuration, where a callback function can be added.
+        The provided value is split at the final ''.'' mark, with the last part considered
+        the function name and the remaining part appended with the ''.py'' extension
+        and imported. This allows an attacker to set a system method, such as ''os.system'',
+        as a callback, enabling the execution of arbitrary commands when a chat response
+        is processed.", "aliases": ["CVE-2024-6825", "PYSEC-2026-1541"], "modified":
+        "2026-09-10T03:49:47.802618913Z", "published": "2025-03-20T12:32:45Z", "references":
+        [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-6825"},
+        {"type": "WEB", "url": "https://github.com/berriai/litellm/commit/441c7275ed2715f47650a7c2e525055c804073a9"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/blob/056913fd7049923a106130b02d7c29e7f312beec/litellm/utils.py#L2818"},
+        {"type": "WEB", "url": "https://huntr.com/bounties/1d98bebb-6cf4-46c9-87c3-d3b1972973b5"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"}]},
+        {"id": "GHSA-53mr-6c8q-9789", "summary": "LiteLLM: Privilege escalation via
+        unrestricted proxy configuration endpoint", "details": "### Impact\n\nThe
+        `/config/update endpoint` does not enforce admin role authorization. A user
+        who is already authenticated into the platform can then use this endpoint
+        to do the following:\n\n  - Modify proxy configuration and environment variables\n  -
+        Register custom pass-through endpoint handlers pointing to attacker-controlled
+        Python code, achieving remote code execution\n  - Read arbitrary server files
+        by setting UI_LOGO_PATH and fetching via /get_image\n  - Take over other priveleged
+        accounts by overwriting UI_USERNAME and UI_PASSWORD environment variables\n\n###
+        Patches\n\nFixed in v1.83.0. The endpoint now requires `proxy_admin` role.\n\n###
+        Workarounds\n\nRestrict API key distribution. There is no configuration-level
+        workaround.", "aliases": ["CVE-2026-35029", "PYSEC-2026-2597"], "modified":
+        "2026-09-10T03:50:43.006877910Z", "published": "2026-04-03T21:59:31Z", "references":
+        [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-53mr-6c8q-9789"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35029"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "http://seclists.org/fulldisclosure/2026/Apr/17"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:N"}]},
+        {"id": "GHSA-5jmr-gcrj-2c9q", "summary": "LiteLLM: Arbitrary file write via
+        path traversal in Skills archive extraction", "details": "### Impact\n\nLiteLLM
+        Skills archive extraction did not sufficiently validate file paths from uploaded
+        skill ZIP archives. An authenticated user with access to LiteLLM LLM API routes,
+        or a key whose `allowed_routes` includes `/v1/skills`, `anthropic_routes`,
+        or `llm_api_routes`, could upload a crafted skill archive containing path
+        traversal entries.\n\nWhen the skill was processed for execution, those entries
+        could be written outside the intended extraction/staging directory. This could
+        allow arbitrary file write and may lead to code execution depending on deployment
+        configuration and writable paths.\n\n### Patches\n\nThe issue is fixed in
+        `1.83.7-stable`.\n\nLiteLLM recommens upgrading to `1.83.7-stable` or later.\n\n###
+        Workarounds\n\nIf upgrading is not immediately possible:\n\n1. Block `POST
+        /v1/skills` at your reverse proxy or API gateway.\n2. Restrict Skills API
+        access to trusted users only.", "aliases": ["CVE-2026-59820", "PYSEC-2026-3477"],
+        "modified": "2026-09-10T03:51:10.470938459Z", "published": "2026-07-22T22:37:15Z",
+        "references": [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-5jmr-gcrj-2c9q"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59820"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/25475"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/commit/6a15adcd64137d37f73dee76dfe7481f8c2d9196"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.83.7-stable"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N"}]},
+        {"id": "GHSA-5mg7-485q-xm76", "summary": "Two LiteLLM versions published containing
+        credential harvesting malware", "details": "After an API Token exposure from
+        an exploited trivy dependency, two new releases of `litellm` were uploaded
+        to PyPI containing automatically activated malware, harvesting sensitive credentials
+        and files, and exfiltrating to a remote API.\n\nAnyone who has installed and
+        run the project should assume any credentials available to litellm environment
+        may have been exposed, and revoke/rotate thema ccordingly.", "modified": "2026-03-27T00:50:10.385894Z",
+        "published": "2026-03-25T14:25:42Z", "references": [{"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/issues/24518"}, {"type": "WEB", "url":
+        "https://docs.litellm.ai/blog/security-update-march-2026"}, {"type": "WEB",
+        "url": "https://futuresearch.ai/blog/litellm-pypi-supply-chain-attack"}, {"type":
+        "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type": "WEB", "url":
+        "https://github.com/pypa/advisory-database/tree/main/vulns/litellm/PYSEC-2026-2.yaml"},
+        {"type": "WEB", "url": "https://inspector.pypi.io/project/litellm/1.82.7/packages/79/5f/b6998d42c6ccd32d36e12661f2734602e72a576d52a51f4245aef0b20b4d/litellm-1.82.7-py3-none-any.whl/litellm/proxy/proxy_server.py#line.130"},
+        {"type": "WEB", "url": "https://inspector.pypi.io/project/litellm/1.82.8/packages/f6/2c/731b614e6cee0bca1e010a36fd381fba69ee836fe3cb6753ba23ef2b9601/litellm-1.82.8.tar.gz/litellm-1.82.8/litellm_init.pth#line.1"},
+        {"type": "WEB", "url": "https://www.wiz.io/blog/teampcp-attack-kics-github-action"}],
+        "schema_version": "1.9.0"}, {"id": "GHSA-69x8-hrgq-fjj8", "summary": "LiteLLM:
+        Password hash exposure and pass-the-hash authentication bypass", "details":
+        "### Impact\n\nThree issues combine into a full authentication bypass chain:\n\n1.
+        Weak hashing: User passwords are stored as unsalted SHA-256 hashes, making
+        them vulnerable to rainbow table attacks and trivially identifying users with
+        identical passwords.\n2. Hash exposure: Multiple API endpoints (/user/info,
+        /user/update, /spend/users) return the password hash field in responses to
+        any authenticated user regardless of role. Plaintext passwords could also
+        potentially be exposed in certain scenarios.\n4. Pass-the-hash: The /v2/login
+        endpoint accepts the raw SHA-256 hash as a valid password without re-hashing,
+        allowing direct login with a stolen\n\nAn already authenticated user can retrieve
+        another user''s password hash from the API and use it to log in as that user.
+        This enables full privilege escalation in three HTTP requests.\n\n### Patches\n\nFixed
+        in v1.83.0. Passwords are now hashed with scrypt (random 16-byte salt, n=16384,
+        r=8, p=1). Password hashes are stripped from all API responses. Existing SHA-256
+        hashes are transparently migrated on next login.", "aliases": ["CVE-2026-145676"],
+        "modified": "2026-12-06T02:11:21.355631068Z", "published": "2026-04-08T00:04:12Z",
+        "references": [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-69x8-hrgq-fjj8"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"}]},
+        {"id": "GHSA-6qr3-3g89-m4jj", "summary": "LiteLLM: Admin Key Handler Has Improper
+        Authorization", "details": "A vulnerability was determined in BerriAI litellm
+        up to 1.63.1. The impacted element is an unknown function of the file litellm/proxy/management_endpoints/key_management_endpoints.py
+        of the component Admin Key Handler. This manipulation causes improper authorization.
+        The attack can be initiated remotely. The exploit has been publicly disclosed
+        and may be utilized. The vendor was contacted early about this disclosure.",
+        "aliases": ["CVE-2026-12770", "PYSEC-2026-4068"], "modified": "2026-10-01T17:55:46.994048972Z",
+        "published": "2026-06-21T03:30:24Z", "references": [{"type": "ADVISORY", "url":
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-12770"}, {"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/pull/23781"}, {"type": "WEB", "url": "https://gist.github.com/YLChen-007/993c68152b2c770d53590f1684c755d4"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://vuldb.com/cve/CVE-2026-12770"}, {"type": "WEB", "url":
+        "https://vuldb.com/submit/811279"}, {"type": "WEB", "url": "https://vuldb.com/vuln/372512"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372512/cti"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "GHSA-6wvf-77m9-58rm", "summary": "LiteLLM vulnerable to server-side
+        template injection in the /prompts/test endpoint", "details": "BerriAI litellm
+        <=1.82.4 is vulnerable to Server-Side Template Injection (SSTI), which allows
+        unauthenticated remote attackers to execute arbitrary OS commands via a crafted
+        dotprompt_content parameter in the /prompts/test endpoint due to use of an
+        unsandboxed jinja2.Environment.", "aliases": ["CVE-2026-37004", "PYSEC-2026-3861"],
+        "modified": "2026-09-10T12:25:33.314139929Z", "published": "2026-08-27T21:31:31Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-37004"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/d910a95661fce3cdd36f3b06c03ecf9c46c6457c"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/blob/244bdffd1bfe7bebdfdef516e1ebe426a898e2f0/litellm/proxy/prompts/prompt_endpoints.py#L1073"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.83.7-stable"},
+        {"type": "WEB", "url": "https://yerangamage.com/cves/detail/?slug=litellm-ssti-rce"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"}]},
+        {"id": "GHSA-72m8-9m7m-h278", "summary": "LiteLLM: Custom Code Guardrails
+        production endpoints bypass code safety checks", "details": "### Impact\n\nLiteLLM''s
+        Custom Code Guardrails production create/update paths did not apply the same
+        sandboxing and validation used by the test endpoint.\n\nA privileged user
+        with access to create or update guardrails could submit custom Python code
+        that executed in the LiteLLM proxy environment. In deployments without a configured
+        master key, callers could be treated as proxy administrators, making this
+        reachable without intended administrative authorization.\n\nThis could allow
+        arbitrary code execution in the LiteLLM proxy container and exposure of secrets
+        available to the process.\n\n### Patches\n\nThe issue is fixed in `1.82.0-stable`.\n\nLiteLLM
+        recommend upgrading to `1.82.0-stable` or later.\n\n### Workarounds\n\nIf
+        upgrading is not immediately possible:\n\n1. Restrict access to `POST /guardrails`
+        and `PUT /guardrails/{guardrail_id}` to trusted administrators only.\n2. Ensure
+        `LITELLM_MASTER_KEY` is configured.\n3. Avoid enabling Custom Code Guardrails
+        for untrusted users.", "aliases": ["CVE-2026-59821", "PYSEC-2026-3478"], "modified":
+        "2026-09-10T03:51:10.829513778Z", "published": "2026-07-22T22:38:55Z", "references":
+        [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-72m8-9m7m-h278"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59821"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/e50b4486d0f7aa0497185a1ebcdd2c91f1769eba"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.82.0-stable"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N"}]},
+        {"id": "GHSA-7488-6r32-c95q", "summary": "LiteLLM: MCP Authentication Bypass
+        via OAuth2 Passthrough Fallback", "details": "### Impact\n\nLiteLLM''s MCP
+        Streamable HTTP endpoint could allow an unauthenticated attacker to establish
+        an authenticated MCP session using an arbitrary Bearer token.\n\nThe MCP auth
+        handler supported OAuth2 passthrough for upstream MCP servers, but the fallback
+        path could replace failed LiteLLM key validation with an empty `UserAPIKeyAuth()`
+        object. This allowed requests with a fabricated `Authorization` header to
+        reach MCP tooling without a valid LiteLLM key.\n\nAn attacker could use this
+        to list and call configured MCP tools and access connected services exposed
+        through MCP.\n\n### Patches\n\nThe issue is fixed in `1.84.0`.\n\nWe recommend
+        upgrading to `1.84.0` or later.\n\n### Workarounds\n\nIf upgrading is not
+        immediately possible, disable MCP routes or block access to `/mcp/` and related
+        MCP endpoints at your reverse proxy or API gateway.\n\n### References\n\n*
+        [v1.84.0](https://github.com/BerriAI/litellm/releases/tag/v1.84.0)", "aliases":
+        ["CVE-2026-59822", "PYSEC-2026-3479"], "modified": "2026-09-10T03:51:10.889726310Z",
+        "published": "2026-07-22T22:38:33Z", "references": [{"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/security/advisories/GHSA-7488-6r32-c95q"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59822"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/26463"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/commit/73869f0faf7d11ee21adcb5f91b8c33a340b6c2c"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.84.0"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N"}]},
+        {"id": "GHSA-7ggm-4rjg-594w", "summary": "litellm passes untrusted data to
+        `eval` function without sanitization", "details": "A remote code execution
+        (RCE) vulnerability exists in the berriai/litellm project due to improper
+        control of the generation of code when using the `eval` function unsafely
+        in the `litellm.get_secret()` method. Specifically, when the server utilizes
+        Google KMS, untrusted data is passed to the `eval` function without any sanitization.
+        Attackers can exploit this vulnerability by injecting malicious values into
+        environment variables through the `/config/update` endpoint, which allows
+        for the update of settings in `proxy_server_config.yaml`.", "aliases": ["CVE-2024-4264",
+        "PYSEC-2026-1542"], "modified": "2026-09-10T03:50:13.427652069Z", "published":
+        "2024-05-18T00:30:42Z", "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-4264"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/blob/main/litellm/proxy/proxy_server.py#L2104-L2108"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/blob/main/litellm/proxy/proxy_server.py#L2118"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/blob/main/litellm/proxy/proxy_server.py#L2509-L2517"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/blob/main/litellm/proxy/proxy_server.py#L2562-L2577"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/blob/main/litellm/utils.py#L9867-L9885"},
+        {"type": "WEB", "url": "https://huntr.com/bounties/a3221b0c-6e25-4295-ab0f-042997e8fc61"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"}]},
+        {"id": "GHSA-7hp6-4w63-5g45", "summary": "LiteLLM: Privilege Escalation to
+        Proxy Admin via Cross-Domain Reuse of the Salt Key", "details": "### Summary\n\nAn
+        authenticated user with `internal_user` privileges can escalate to `proxy_admin`
+        and achieve remote code execution. The proxy uses one encryption key for two
+        purposes: sealing secrets at rest and minting session tokens. An attacker
+        exploits this by requesting a new API key with a crafted metadata field containing
+        a forged admin credential as the \"secret\" value. The proxy encrypts and
+        returns this payload. When this value is then presented as a bearer token,
+        the proxy decrypts it, trusts the forged admin identity, and grants full administrative
+        access, including the ability to execute arbitrary commands via the MCP stdio
+        endpoint.\n\n### Affected versions\n\nVersions later than 1.91.0 are exploitable
+        in the default configuration. Versions 1.87.0 through 1.90.x are exploitable
+        only if `EXPERIMENTAL_UI_LOGIN=true` was explicitly set.\n\n### Mitigation\n\nUpgrade
+        to a patched version as soon as possible.\n\nIf you cannot upgrade immediately,
+        set `EXPERIMENTAL_UI_LOGIN=false`. This disables the vulnerable authentication
+        path but also breaks CLI SSO and Claude Code gateway login.\n\n### Impact\n\nAn
+        internal user can escalate to proxy admin and execute arbitrary commands on
+        the host.\n\n**Discovery Credit:** Hoa X. Nguyen (OPSWAT Unit 515)", "aliases":
+        ["CVE-2026-114612"], "modified": "2026-10-27T15:15:08.260681544Z", "published":
+        "2026-10-27T15:04:14Z", "references": [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-7hp6-4w63-5g45"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114612"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/1d5fdc87fed66b49e1df8cf7d708ad93249eb7d0"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/9161d7f9d6073603ba61ee4aa5e2c0ef5b37a81b"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/9fa1a641119dd0d4fe43e93622eae5f482ceb63f"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/a80eacacee118fbed54e3d98f239d17a63fac818"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/f7cd90f09e9716652b38daec9f0640cdf49d582b"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.100.4"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.101.3"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.102.2"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.103.1"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.104.0-rc.2"}],
+        "schema_version": "1.9.2", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"}]},
+        {"id": "GHSA-879v-fggm-vxw2", "summary": "LiteLLM Has a Leakage of Langfuse
+        API Keys", "details": "In berriai/litellm version v1.52.1, an issue in proxy_server.py
+        causes the leakage of Langfuse API keys when an error occurs while parsing
+        team settings. This vulnerability exposes sensitive information, including
+        langfuse_secret and langfuse_public_key, which can provide full access to
+        the Langfuse project storing all requests.", "aliases": ["CVE-2025-0330",
+        "PYSEC-2026-1543"], "modified": "2026-09-10T03:50:23.214350081Z", "published":
+        "2025-03-20T12:32:52Z", "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-0330"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://huntr.com/bounties/661b388a-44d8-4ad5-862b-4dc5b80be30a"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"}]},
+        {"id": "GHSA-8j42-pcfm-3467", "summary": "SQL injection in litellm", "details":
+        "A blind SQL injection vulnerability exists in the berriai/litellm application,
+        specifically within the ''/team/update'' process. The vulnerability arises
+        due to the improper handling of the ''user_id'' parameter in the raw SQL query
+        used for deleting users. An attacker can exploit this vulnerability by injecting
+        malicious SQL commands through the ''user_id'' parameter, leading to potential
+        unauthorized access to sensitive information such as API keys, user information,
+        and tokens stored in the database. The affected version is 1.27.14.", "aliases":
+        ["CVE-2024-4890", "PYSEC-2026-1544"], "modified": "2026-09-10T03:50:15.174348208Z",
+        "published": "2024-06-06T21:30:37Z", "references": [{"type": "ADVISORY", "url":
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-4890"}, {"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/pull/2954"}, {"type": "PACKAGE", "url":
+        "https://github.com/BerriAI/litellm"}, {"type": "WEB", "url": "https://huntr.com/bounties/a4f6d357-5b44-4e00-9cac-f1cc351211d2"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N"}]},
+        {"id": "GHSA-c693-x898-5g4h", "summary": "BerriAI litellm has SSRF via Unvalidated
+        spec_path URL in MCP OpenAPI Spec Loader", "details": "A weakness has been
+        identified in BerriAI litellm up to 1.82.2. Affected by this vulnerability
+        is the function load_openapi_spec_async of the file litellm/proxy/_experimental/mcp_server/openapi_to_mcp_generator.py
+        of the component MCP OpenAPI Spec Loader. This manipulation of the argument
+        spec_path causes server-side request forgery. It is possible to initiate the
+        attack remotely. The exploit has been made available to the public and could
+        be used for attacks. The vendor was contacted early about this disclosure.",
+        "aliases": ["CVE-2026-12798", "PYSEC-2026-4069"], "modified": "2026-10-01T17:56:07.699173407Z",
+        "published": "2026-06-21T12:30:52Z", "references": [{"type": "ADVISORY", "url":
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-12798"}, {"type": "WEB", "url":
+        "https://gist.github.com/YLChen-007/c1104c529975699ba347feedfbe02c5a"}, {"type":
+        "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type": "WEB", "url":
+        "https://vuldb.com/cve/CVE-2026-12798"}, {"type": "WEB", "url": "https://vuldb.com/submit/811290"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372560"}, {"type": "WEB", "url":
+        "https://vuldb.com/vuln/372560/cti"}], "schema_version": "1.9.0", "severity":
+        [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "GHSA-fh2c-86xm-pm2x", "summary": "LiteLLM Vulnerable to Denial of
+        Service (DoS) via Crafted HTTP Request", "details": "A Denial of Service (DoS)
+        vulnerability exists in berriai/litellm version v1.44.5. This vulnerability
+        can be exploited by appending characters, such as dashes (-), to the end of
+        a multipart boundary in an HTTP request. The server continuously processes
+        each character, leading to excessive resource consumption and rendering the
+        service unavailable. The issue is unauthenticated and does not require any
+        user interaction, impacting all users of the service.", "aliases": ["CVE-2024-8984",
+        "PYSEC-2026-1545"], "modified": "2026-09-10T03:50:23.212886789Z", "published":
+        "2025-03-20T12:32:49Z", "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-8984"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/4f49f836aa844ac9b6bfbeff27e6f6b2b9cf3f61"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/blob/8c5ff150f6142608ffe968e4e68429f978fda187/litellm/tests/test_spend_logs.py#L242"},
+        {"type": "WEB", "url": "https://huntr.com/bounties/554fc76b-3097-4223-b4cf-110b853e9355"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}]},
+        {"id": "GHSA-fjcf-3j3r-78rp", "summary": "LiteLLM Has an Improper Authorization
+        Vulnerability", "details": "An improper authorization vulnerability exists
+        in the main-latest version of BerriAI/litellm. When a user with the role ''internal_user_viewer''
+        logs into the application, they are provided with an overly privileged API
+        key. This key can be used to access all the admin functionality of the application,
+        including endpoints such as ''/users/list'' and ''/users/get_users''. This
+        vulnerability allows for privilege escalation within the application, enabling
+        any account to become a PROXY ADMIN.", "aliases": ["CVE-2025-0628", "PYSEC-2026-1546"],
+        "modified": "2026-09-10T03:49:48.554945419Z", "published": "2025-03-20T12:32:52Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-0628"},
+        {"type": "WEB", "url": "https://github.com/berriai/litellm/commit/566d9354aab4215091b2e51ad0333e948125fa1b"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://huntr.com/bounties/6c0e2f75-2d03-42f9-9530-e16a973317fc"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"}]},
+        {"id": "GHSA-g26j-5385-hhw3", "summary": "LiteLLM Server-Side Request Forgery
+        (SSRF) vulnerability", "details": "A Server-Side Request Forgery (SSRF) vulnerability
+        exists in berriai/litellm version 1.38.10. This vulnerability allows users
+        to specify the `api_base` parameter when making requests to `POST /chat/completions`,
+        causing the application to send the request to the domain specified by `api_base`.
+        This request includes the OpenAI API key. A malicious user can set the `api_base`
+        to their own domain and intercept the OpenAI API key, leading to unauthorized
+        access and potential misuse of the API key.", "aliases": ["CVE-2024-6587",
+        "PYSEC-2026-1547"], "modified": "2026-09-10T03:50:56.061352411Z", "published":
+        "2024-09-13T18:31:47Z", "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-6587"},
+        {"type": "WEB", "url": "https://github.com/berriai/litellm/commit/ba1912afd1b19e38d3704bb156adf887f91ae1e0"},
+        {"type": "PACKAGE", "url": "https://github.com/berriai/litellm"}, {"type":
+        "WEB", "url": "https://huntr.com/bounties/4001e1a2-7b7a-4776-a3ae-e6692ec3d997"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"}]},
+        {"id": "GHSA-g5ff-637f-6q2m", "summary": "LiteLLM: internal_user_viewer arbitrary
+        local file read via `vertex_ai_credentials`", "details": "## Summary\n\nAn
+        authenticated LiteLLM proxy user could read arbitrary local files from the
+        proxy runtime by sending a crafted `vertex_ai_credentials` value to `/utils/transform_request`.
+        The request-body safety blocklist rejected `vertex_credentials` but missed
+        its alias `vertex_ai_credentials`, which let the value reach the Vertex AI
+        credential loader and trigger a file read that is sent to an attacker-controlled
+        URL.\n\n## Impact\n\nA low-privilege authenticated user (only `internal_user_viewer`,
+        obtainable through SSO login on many deployments) could read any file readable
+        by the LiteLLM process. Reading files such as `/proc/self/environ` can disclose
+        `LITELLM_MASTER_KEY` and provider API keys, so the impact can escalate to
+        full proxy-admin control.\n\n## Remediation\n\nUpgrade to `1.95.0` or later.
+        The fix adds the missing alias to the request-body blocklist, so no configuration
+        change is needed once you upgrade. There is no reliable configuration workaround
+        on affected versions.", "aliases": ["CVE-2026-145673"], "modified": "2026-12-06T02:11:21.593629428Z",
+        "published": "2026-10-27T15:32:36Z", "references": [{"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/security/advisories/GHSA-g5ff-637f-6q2m"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/34189"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/commit/065faf6e695be64a1a367601271839914e4a6621"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.95.0"}],
+        "schema_version": "1.9.2", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"}]},
+        {"id": "GHSA-g5pg-73fc-hjwq", "summary": "LiteLLM Reveals Portion of API Key
+        via a Logging File", "details": "In berriai/litellm before version 1.44.12,
+        the `litellm/litellm_core_utils/litellm_logging.py` file contains a vulnerability
+        where the API key masking code only masks the first 5 characters of the key.
+        This results in the leakage of almost the entire API key in the logs, exposing
+        a significant amount of the secret key. The issue affects version v1.44.9.",
+        "aliases": ["CVE-2024-9606", "PYSEC-2026-1548"], "modified": "2026-09-10T03:49:48.563145603Z",
+        "published": "2025-03-20T12:32:51Z", "references": [{"type": "ADVISORY", "url":
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-9606"}, {"type": "WEB", "url":
+        "https://github.com/berriai/litellm/commit/9094071c4782183e84f10630e2450be3db55509a"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://huntr.com/bounties/4a03796f-a8d4-4293-84ef-d3959456223a"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"}]},
+        {"id": "GHSA-gppg-gqw8-wh9g", "summary": "litellm vulnerable to remote code
+        execution based on using eval unsafely", "details": "BerriAI/litellm version
+        v1.35.8 contains a vulnerability where an attacker can achieve remote code
+        execution. The vulnerability exists in the `add_deployment` function, which
+        decodes and decrypts environment variables from base64 and assigns them to
+        `os.environ`. An attacker can exploit this by sending a malicious payload
+        to the `/config/update` endpoint, which is then processed and executed by
+        the server when the `get_secret` function is triggered. This requires the
+        server to use Google KMS and a database to store a model.", "aliases": ["CVE-2024-5751",
+        "PYSEC-2026-389"], "modified": "2026-11-16T15:30:03.416982020Z", "published":
+        "2024-06-27T21:32:08Z", "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-5751"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/4228"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/commit/fcea4c22ad96b24436f196ae709f71932e84b0b8"},
+        {"type": "PACKAGE", "url": "https://github.com/berriai/litellm"}, {"type":
+        "WEB", "url": "https://github.com/pypa/advisory-database/tree/main/vulns/litellm/PYSEC-2026-389.yaml"},
+        {"type": "WEB", "url": "https://huntr.com/bounties/ae623c2f-b64b-4245-9ed4-f13a0a5824ce"},
+        {"type": "WEB", "url": "https://pypi.org/project/litellm"}], "schema_version":
+        "1.9.2", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"}]},
+        {"id": "GHSA-gw2q-qw9j-rgv7", "summary": "LiteLLM Vulnerable to Denial of
+        Service (DoS)", "details": "A vulnerability in BerriAI/litellm, as of commit
+        26c03c9, allows unauthenticated users to cause a Denial of Service (DoS) by
+        exploiting the use of ast.literal_eval to parse user input. This function
+        is not safe and is prone to DoS attacks, which can crash the litellm Python
+        server.", "aliases": ["CVE-2024-10188", "PYSEC-2026-1549"], "modified": "2026-09-10T03:49:48.460295687Z",
+        "published": "2025-03-20T12:32:38Z", "references": [{"type": "ADVISORY", "url":
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-10188"}, {"type": "WEB", "url":
+        "https://github.com/berriai/litellm/commit/21156ff5d0d84a7dd93f951ca033275c77e4f73c"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://huntr.com/bounties/96a32812-213c-4819-ba4e-36143d35e95b"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}]},
+        {"id": "GHSA-h6m6-jj8v-94jj", "summary": "SQL injection in litellm", "details":
+        "An SQL Injection vulnerability exists in the berriai/litellm repository,
+        specifically within the `/global/spend/logs` endpoint. The vulnerability arises
+        due to improper neutralization of special elements used in an SQL command.
+        The affected code constructs an SQL query by concatenating an unvalidated
+        `api_key` parameter directly into the query, making it susceptible to SQL
+        Injection if the `api_key` contains malicious data. This issue affects the
+        latest version of the repository. Successful exploitation of this vulnerability
+        could lead to unauthorized access, data manipulation, exposure of confidential
+        information, and denial of service (DoS).", "aliases": ["CVE-2024-5225", "PYSEC-2026-1550"],
+        "modified": "2026-09-10T03:50:15.470806763Z", "published": "2024-06-06T21:30:37Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-5225"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/3940"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/commit/f75c15d6cd535aa78014378ad532de1df6be2f56"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://huntr.com/bounties/491e4884-0306-4cd4-8fe2-9a19de33bf5c"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N"}]},
+        {"id": "GHSA-hhww-mrg2-969h", "summary": "LiteLLM vulnerable to reflected
+        XSS in /sso/debug/callback", "details": "### Summary\n\nThe `/sso/debug/callback`
+        endpoint reflected identity-provider-controlled fields into an inline `<script>`
+        block via `json.dumps`, which escapes JSON string syntax but not HTML context
+        characters such as `</script>`. An IdP-returned string field containing `</script>`
+        (for example a user-editable display name) closed the script block and executed
+        attacker JavaScript in the proxy''s origin.\n\n### Impact\n\nReflected XSS
+        on the LiteLLM proxy origin. The route required no authentication, so an attacker
+        with an account on the configured IdP whose claims pass such strings through
+        verbatim could complete the SSO flow themselves and deliver the resulting
+        callback URL to a logged-in proxy admin. Scripts executing in the proxy origin
+        can read the dashboard session cookie and act with the victim''s privileges,
+        up to full admin account takeover.", "aliases": ["CVE-2026-145674"], "modified":
+        "2026-12-06T02:11:18.450815993Z", "published": "2026-10-27T15:31:56Z", "references":
+        [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-hhww-mrg2-969h"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/27498"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/commit/13a193367f0ae2e7e8b29913e0d23a32d3bb0457"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.85.0"}],
+        "schema_version": "1.9.2", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N"}]},
+        {"id": "GHSA-hx8v-g79f-8w5f", "summary": "LiteLLM Proxy has server-side request
+        forgery via the `user_config` request parameter", "details": "### Summary\nA
+        server-side request forgery in LiteLLM Proxy lets an authenticated caller
+        redirect the\nproxy''s outbound request to a host of their choosing by smuggling
+        an `api_base` inside the\n`user_config` request body, bypassing the existing
+        parameter guard.\n\n### Details\nLiteLLM Proxy validates request bodies with
+        `is_request_body_safe`, which blocks the\n`api_base` and `base_url` parameters
+        but does not cover `user_config`. The `user_config`\nobject is used to build
+        the outbound router for a request, so a caller can place an\n`api_base` inside
+        it and reach an arbitrary host. The guard only inspected the two\ntop-level
+        keys, so the same `api_base` nested inside `user_config` was never checked.\n\nExploitation
+        requires a valid virtual key.\n\n### Impact\nAn authenticated caller can make
+        the proxy issue server-side requests to internal or\nexternal hosts of their
+        choosing, reaching endpoints the caller cannot otherwise access.\n\n### Affected
+        / Patched\nAffected: `<= 1.83.8`\nPatched: `1.83.9`\n\n### Remediation\nUpgrade
+        to 1.83.9 or later (released 2026-04-17).", "aliases": ["CVE-2026-59823",
+        "PYSEC-2026-4070"], "modified": "2026-10-01T17:55:42.736980330Z", "published":
+        "2026-09-17T14:51:21Z", "references": [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-hx8v-g79f-8w5f"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59823"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/25827"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/commit/47214be317f45a2d2ac08258362e0481411eb427"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:L/SI:N/SA:N"}]},
+        {"id": "GHSA-j37q-q7p9-vpwm", "summary": "LiteLLM: SSO Debug Flow Has Improper
+        Authentication", "details": "A vulnerability was determined in BerriAI litellm
+        up to 1.82.2. This affects the function json.dumps of the file litellm/proxy/management_endpoints/ui_sso.py
+        of the component SSO Debug Flow. Executing a manipulation can lead to missing
+        authentication. The attack can be executed remotely. The exploit has been
+        publicly disclosed and may be utilized. The vendor was contacted early about
+        this disclosure.", "aliases": ["CVE-2026-12795", "PYSEC-2026-4071"], "modified":
+        "2026-10-01T17:56:22.052705037Z", "published": "2026-06-21T09:30:51Z", "references":
+        [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12795"},
+        {"type": "WEB", "url": "https://gist.github.com/YLChen-007/9b13c75a3a73187a4082cc6df0b100d3"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://vuldb.com/cve/CVE-2026-12795"}, {"type": "WEB", "url":
+        "https://vuldb.com/submit/811286"}, {"type": "WEB", "url": "https://vuldb.com/vuln/372557"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372557/cti"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "GHSA-jjhc-v7c2-5hh6", "summary": "LiteLLM: Authentication bypass via
+        OIDC userinfo cache key collision", "details": "###  Impact\n\nWhen JWT authentication
+        is enabled (`enable_jwt_auth: true`), the OIDC userinfo cache uses `token[:20]`
+        as the cache key. JWT headers produced by the same signing algorithm generate
+        identical first 20 characters.\n\nThis configuration option is not enabled
+        by default. **Most instances are not affected.**\n\nAn unauthenticated attacker
+        can craft a token whose first 20 characters match a legitimate user''s cached
+        token. On cache hit, the attacker inherits the legitimate user''s identity
+        and permissions. This affects deployments with JWT/OIDC authentication enabled.\n\n###  Patches\n\nFixed
+        in v1.83.0. The cache key now uses the full hash of the JWT token.\n\n###  Workarounds\n\nDisable
+        OIDC userinfo caching by setting the cache TTL to 0, or disable JWT authentication
+        entirely.", "aliases": ["CVE-2026-35030", "PYSEC-2026-390"], "modified": "2026-11-16T15:30:03.426740674Z",
+        "published": "2026-04-03T21:59:50Z", "references": [{"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/security/advisories/GHSA-jjhc-v7c2-5hh6"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35030"},
+        {"type": "WEB", "url": "https://access.redhat.com/errata/RHSA-2026:13545"},
+        {"type": "WEB", "url": "https://access.redhat.com/errata/RHSA-2026:28960"},
+        {"type": "WEB", "url": "https://access.redhat.com/errata/RHSA-2026:30056"},
+        {"type": "WEB", "url": "https://access.redhat.com/security/cve/CVE-2026-35030"},
+        {"type": "WEB", "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2455509"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/pypa/advisory-database/tree/main/vulns/litellm/PYSEC-2026-390.yaml"},
+        {"type": "WEB", "url": "https://pypi.org/project/litellm"}, {"type": "WEB",
+        "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-35030.json"}],
+        "schema_version": "1.9.2", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N"}]},
+        {"id": "GHSA-m2v5-74w2-qhcj", "summary": "BerriAI litellm: UI User Enumeration
+        leads to System-Wide Information Disclosure", "details": "A security vulnerability
+        has been detected in BerriAI litellm up to 1.82.2. Affected by this issue
+        is the function ui_view_users of the file litellm/proxy/management_endpoints/internal_user_endpoints.py
+        of the component Incomplete Fix CVE-2025-0628. Such manipulation leads to
+        improper authorization. It is possible to launch the attack remotely. The
+        exploit has been disclosed publicly and may be used. The vendor was contacted
+        early about this disclosure.", "aliases": ["CVE-2026-12799", "PYSEC-2026-4072"],
+        "modified": "2026-10-01T17:55:53.505398212Z", "published": "2026-06-21T12:30:52Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12799"},
+        {"type": "WEB", "url": "https://gist.github.com/YLChen-007/3ace22e33e468d0166fe609c9fdf4184"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://vuldb.com/cve/CVE-2026-12799"}, {"type": "WEB", "url":
+        "https://vuldb.com/submit/811291"}, {"type": "WEB", "url": "https://vuldb.com/vuln/372561"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372561/cti"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "GHSA-mf52-j94g-746m", "summary": "LiteLLM: PROXY_ADMIN database API
+        Key Generator Has Insufficient Session Expiration", "details": "A security
+        flaw has been discovered in BerriAI litellm up to 1.82.2. This impacts the
+        function authenticate_user of the file litellm/proxy/auth/login_utils.py of
+        the component PROXY_ADMIN database API Key Generator. Performing a manipulation
+        results in session expiration. The attack may be initiated remotely. The exploit
+        has been released to the public and may be used for attacks. The vendor was
+        contacted early about this disclosure.", "aliases": ["CVE-2026-12772", "PYSEC-2026-4073"],
+        "modified": "2026-10-01T17:56:12.956550871Z", "published": "2026-06-21T03:30:24Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12772"},
+        {"type": "WEB", "url": "https://gist.github.com/YLChen-007/39ed709ce322431658a05b951e91f278"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://vuldb.com/cve/CVE-2026-12772"}, {"type": "WEB", "url":
+        "https://vuldb.com/submit/811281"}, {"type": "WEB", "url": "https://vuldb.com/vuln/372514"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372514/cti"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "GHSA-p897-vf7j-f5h8", "summary": "BerriAI litellm has Security Feature
+        Bypass in BannedKeywords and AzureContentSafety Guardrails via call_type Mismatch
+        on Async Endpoints", "details": "A security flaw has been discovered in BerriAI
+        litellm up to 1.82.5. Affected is the function async_pre_call_hook of the
+        file enterprise/enterprise_hooks/banned_keywords.py of the component Completions
+        Interface. The manipulation of the argument prompt results in incorrect authorization.
+        The attack may be performed from remote. The exploit has been released to
+        the public and may be used for attacks. The vendor was contacted early about
+        this disclosure.", "aliases": ["CVE-2026-12797", "PYSEC-2026-4074"], "modified":
+        "2026-10-01T17:56:08.092505960Z", "published": "2026-06-21T12:30:52Z", "references":
+        [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12797"},
+        {"type": "WEB", "url": "https://gist.github.com/YLChen-007/078179224f07cc4e39e4f141a18c817a"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://vuldb.com/cve/CVE-2026-12797"}, {"type": "WEB", "url":
+        "https://vuldb.com/submit/811288"}, {"type": "WEB", "url": "https://vuldb.com/vuln/372559"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372559/cti"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "GHSA-qmf3-4767-5fg3", "summary": "LiteLLM: M2M JWT Handler Has Improper
+        Authorization", "details": "A vulnerability was identified in BerriAI litellm
+        up to 1.82.2. This affects an unknown function of the file litellm/proxy/auth/user_api_key_auth.py
+        of the component M2M JWT Handler. Such manipulation leads to improper authorization.
+        The attack can be launched remotely. A high complexity level is associated
+        with this attack. The exploitability is reported as difficult. The exploit
+        is publicly available and might be used. The vendor was contacted early about
+        this disclosure.", "aliases": ["CVE-2026-12771", "PYSEC-2026-4075"], "modified":
+        "2026-10-01T17:56:12.041392910Z", "published": "2026-06-21T03:30:24Z", "references":
+        [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12771"},
+        {"type": "WEB", "url": "https://gist.github.com/YLChen-007/70e4e106527f74ddf17953ff0f6c248d"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://vuldb.com/cve/CVE-2026-12771"}, {"type": "WEB", "url":
+        "https://vuldb.com/submit/811280"}, {"type": "WEB", "url": "https://vuldb.com/vuln/372513"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372513/cti"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:L"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "GHSA-qqcv-vg9f-5rr3", "summary": "litellm vulnerable to improper access
+        control in team management", "details": "berriai/litellm version 1.34.34 is
+        vulnerable to improper access control in its team management functionality.
+        This vulnerability allows attackers to perform unauthorized actions such as
+        creating, updating, viewing, deleting, blocking, and unblocking any teams,
+        as well as adding or deleting any member to or from any teams. The vulnerability
+        stems from insufficient access control checks in various team management endpoints,
+        enabling attackers to exploit these functionalities without proper authorization.",
+        "aliases": ["CVE-2024-5710", "PYSEC-2026-1551"], "modified": "2026-09-10T03:50:15.780180917Z",
+        "published": "2024-06-27T21:32:08Z", "references": [{"type": "ADVISORY", "url":
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-5710"}, {"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/commit/da3ae00bd68f451ed8ddf0bc0a9fd34bde5554d6"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/blob/224148d6133ee50801cb129cbd21ccc213992e25/litellm/proxy/auth/user_api_key_auth.py#L1020"},
+        {"type": "PACKAGE", "url": "https://github.com/berriai/litellm"}, {"type":
+        "WEB", "url": "https://huntr.com/bounties/70897f59-a966-4d93-b71e-745e3da91970"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N"}]},
+        {"id": "GHSA-qrc4-49gv-mv9m", "summary": "LiteLLM allows an authenticated
+        internal_user to create API keys with access to routes that their role does
+        not permit", "details": "LiteLLM prior to 1.83.14 allows an authenticated
+        internal_user to create API keys with access to routes that their role does
+        not permit. When generating a key, the allowed_routes field is stored without
+        verifying that the specified routes fall within the user''s own permissions.
+        A key created with access to admin-only routes can then be used to reach those
+        routes successfully, bypassing the role-based access controls that would otherwise
+        block the request, enabling full privilege escalation from internal_user to
+        proxy_admin.", "aliases": ["CVE-2026-47101", "PYSEC-2026-2598"], "modified":
+        "2026-09-10T03:51:06.939723116Z", "published": "2026-05-21T21:30:36Z", "references":
+        [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-47101"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/2220f3076ac89bd2a2e3439acf57dcfbec2434c9"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/5190bd07eb23a037745d86328096f54378f1614a"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/d910a95661fce3cdd36f3b06c03ecf9c46c6457c"},
+        {"type": "WEB", "url": "https://gist.github.com/13ph03nix/9ec616e1fdc77b3673509c60206e827f"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.83.14-stable"},
+        {"type": "WEB", "url": "https://huntr.com/bounties/8e75edfb-ff05-4e63-bfca-2d93d03fb3b9"},
+        {"type": "WEB", "url": "https://www.obsidiansecurity.com/blog/litellm-privilege-escalation-rce"},
+        {"type": "WEB", "url": "https://www.vulncheck.com/advisories/litellm-privilege-escalation-via-api-key-generation"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"}]},
+        {"id": "GHSA-r75f-5x8p-qvmc", "summary": "LiteLLM has SQL Injection in Proxy
+        API key verification", "details": "### Impact\n\nA database query used during
+        proxy API key checks mixed the caller-supplied key value into the query text
+        instead of passing it as a separate parameter. An unauthenticated attacker
+        could send a specially crafted `Authorization` header to any LLM API route
+        (for example `POST /chat/completions`) and reach this query through the proxy''s
+        error-handling path.\n\nAn attacker could read data from the proxy''s database
+        and may be able to modify it, leading to unauthorised access to the proxy
+        and the credentials it manages.\n\n### Patches\n\nFixed in **`1.83.7`**. The
+        caller-supplied value is now always passed to the database as a separate parameter.
+        Upgrade to `1.83.7` or later.\n\n### Workarounds\n\nIf upgrading is not immediately
+        possible, set `disable_error_logs: true` under `general_settings`. This removes
+        the path through which unauthenticated input reaches the vulnerable query.\n\n###
+        References\n\n- Patched release: [`v1.83.7-stable`](https://github.com/BerriAI/litellm/releases/tag/v1.83.7-stable)\n\n**Discovery
+        Credit**: Tencent YunDing Security Lab", "aliases": ["CVE-2026-42208", "PYSEC-2026-391"],
+        "modified": "2026-10-05T18:45:06.017895472Z", "published": "2026-04-24T16:17:07Z",
+        "references": [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-r75f-5x8p-qvmc"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42208"},
+        {"type": "WEB", "url": "https://access.redhat.com/security/cve/CVE-2026-42208"},
+        {"type": "WEB", "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2463965"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.83.7-stable"},
+        {"type": "ADVISORY", "url": "https://github.com/advisories/GHSA-r75f-5x8p-qvmc"},
+        {"type": "WEB", "url": "https://github.com/pypa/advisory-database/tree/main/vulns/litellm/PYSEC-2026-391.yaml"},
+        {"type": "WEB", "url": "https://pypi.org/project/litellm"}, {"type": "WEB",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-42208"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"}]},
+        {"id": "GHSA-v4p8-mg3p-g94g", "summary": "LiteLLM: Authenticated command execution
+        via MCP stdio test endpoints", "details": "### Impact\n\nTwo endpoints used
+        to preview an MCP server before saving it \u2014 `POST /mcp-rest/test/connection`
+        and `POST /mcp-rest/test/tools/list` \u2014 accepted a full server configuration
+        in the request body, including the `command`, `args`, and `env` fields used
+        by the stdio transport. When called with a stdio configuration, the endpoints
+        attempted to connect, which spawned the supplied command as a subprocess on
+        the proxy host with the privileges of the proxy process.\n\nThe endpoints
+        were gated only by a valid proxy API key, with no role check. Any authenticated
+        user \u2014 including holders of low-privilege internal-user keys \u2014 could
+        therefore run arbitrary commands on the host.\n\n### Patches\n\nFixed in **`1.83.7`**.
+        Both test endpoints now require the `PROXY_ADMIN` role, bringing them into
+        line with the save endpoint.\n\n### Workarounds\n\nIf upgrading is not immediately
+        possible, developers should block `POST /mcp-rest/test/connection` and `POST
+        /mcp-rest/test/tools/list` at their reverse proxy or API gateway.", "aliases":
+        ["CVE-2026-42271", "PYSEC-2026-2599"], "modified": "2026-09-10T03:51:03.195872876Z",
+        "published": "2026-04-25T23:27:54Z", "references": [{"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/security/advisories/GHSA-v4p8-mg3p-g94g"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42271"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.83.7-stable"},
+        {"type": "WEB", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-42271"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:N/SA:N"}]},
+        {"id": "GHSA-w2mh-qq9q-453x", "summary": "BerriAI litellm: SSO Login Does
+        Not Invalidate Previous UI Session Tokens", "details": "A vulnerability was
+        identified in BerriAI litellm up to 1.82.2. This impacts the function get_redirect_response_from_openid
+        of the file litellm/proxy/management_endpoints/ui_sso.py of the component
+        SSO Authentication Flow. The manipulation leads to session expiration. The
+        attack is possible to be carried out remotely. The exploit is publicly available
+        and might be used. The vendor was contacted early about this disclosure.",
+        "aliases": ["CVE-2026-12796", "PYSEC-2026-4076"], "modified": "2026-10-01T17:56:17.548563078Z",
+        "published": "2026-06-21T12:30:52Z", "references": [{"type": "ADVISORY", "url":
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-12796"}, {"type": "WEB", "url":
+        "https://gist.github.com/YLChen-007/5fa8af12e1b183674d7ca96d852fb697"}, {"type":
+        "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type": "WEB", "url":
+        "https://vuldb.com/cve/CVE-2026-12796"}, {"type": "WEB", "url": "https://vuldb.com/submit/811287"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372558"}, {"type": "WEB", "url":
+        "https://vuldb.com/vuln/372558/cti"}], "schema_version": "1.9.0", "severity":
+        [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "GHSA-wpfp-gwwc-vwq6", "summary": "LiteLLM allows a user to modify
+        their own user_role via the /user/update endpoint", "details": "LiteLLM prior
+        to 1.83.10 allows a user to modify their own user_role via the /user/update
+        endpoint. While the endpoint correctly restricts users to updating only their
+        own account, it does not restrict which fields may be changed. A user who
+        can reach this endpoint can set their role to proxy_admin, gaining full administrative
+        access to LiteLLM including all users, teams, keys, models, and prompt history.
+        Users with the org_admin role have legitimate access to this endpoint and
+        can exploit this vulnerability without chaining any additional flaw.", "aliases":
+        ["CVE-2026-47102", "PYSEC-2026-2600"], "modified": "2026-09-10T03:50:47.941656453Z",
+        "published": "2026-05-21T21:30:37Z", "references": [{"type": "ADVISORY", "url":
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-47102"}, {"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/pull/25541"}, {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/128d32d2494b759c5d15da3452452af4c6a34c01"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/e6f18ce75b111c9b93dc15c72894cbdeb53177ce"},
+        {"type": "WEB", "url": "https://gist.github.com/13ph03nix/9ec616e1fdc77b3673509c60206e827f"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.83.10-stable"},
+        {"type": "WEB", "url": "https://huntr.com/bounties/8e75edfb-ff05-4e63-bfca-2d93d03fb3b9"},
+        {"type": "WEB", "url": "https://www.obsidiansecurity.com/blog/litellm-privilege-escalation-rce"},
+        {"type": "WEB", "url": "https://www.vulncheck.com/advisories/litellm-privilege-escalation-via-user-update"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"}]},
+        {"id": "GHSA-wxxx-gvqv-xp7p", "summary": "LiteLLM has a sandbox escape in
+        custom-code guardrail", "details": "### Impact\n\nThe `POST /guardrails/test_custom_code`
+        endpoint runs user-supplied Python inside a hand-rolled sandbox. The sandbox
+        can be escaped using bytecode-level techniques, allowing arbitrary code execution
+        in the proxy process \u2014 which runs as root in the default Docker image.\n\n**Reaching
+        the endpoint requires a proxy-admin credential** in default configurations.\n\n###
+        Patches\n\nFixed in **`1.83.11`**. The hand-rolled sandbox has been replaced
+        with `RestrictedPython`. Upgrade to `1.83.11` or later.\n\n### Workarounds\n\nIf
+        upgrading is not immediately possible, block `POST /guardrails/test_custom_code`
+        at your reverse proxy or API gateway.\n\n### References\n\n- Patched release:
+        [`v1.83.10-stable`](https://github.com/BerriAI/litellm/releases/tag/v1.83.10-stable)",
+        "aliases": ["CVE-2026-40217", "PYSEC-2026-2601"], "modified": "2026-09-10T03:51:07.231161323Z",
+        "published": "2026-05-11T16:17:23Z", "references": [{"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/security/advisories/GHSA-wxxx-gvqv-xp7p"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-40217"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.83.10-stable"},
+        {"type": "WEB", "url": "https://www.x41-dsec.de/lab/advisories/x41-2026-001-litellm"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"}]},
+        {"id": "GHSA-xqmj-j6mv-4862", "summary": "LiteLLM: Server-Side Template Injection
+        in /prompts/test endpoint", "details": "### Impact\nThe `POST /prompts/test`
+        endpoint accepted user-supplied prompt templates and rendered them without
+        sandboxing. A crafted template could run arbitrary code inside the LiteLLM
+        Proxy process.\n\nThe endpoint only checks that the caller presents a valid
+        proxy API key, so any authenticated user could reach it. Depending on how
+        the proxy is deployed, this could expose secrets in the process environment
+        (such as provider API keys or database credentials) and allow commands to
+        be run on the host.\n\nProxy deployments running an affected version are in
+        scope.\n\n### Patches\nThe issue is fixed in **`1.83.7-stable`**. The fix
+        switches the prompt template renderer to a sandboxed environment that blocks
+        the attributes this attack relies on.\n\nLiteLLM recommends upgrading to `1.83.7-stable`
+        or later.\n\n### Workarounds\nIf upgrading is not immediately possible:\n\n1.
+        Block `POST /prompts/test` at your reverse proxy or API gateway.\n2. Review
+        and rotate API keys that should not have access to prompt management routes.",
+        "aliases": ["CVE-2026-42203", "PYSEC-2026-2602"], "modified": "2026-09-10T03:50:45.007056853Z",
+        "published": "2026-04-24T16:02:42Z", "references": [{"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/security/advisories/GHSA-xqmj-j6mv-4862"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42203"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.83.7-stable"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"}]},
+        {"id": "MAL-2026-2144", "summary": "Malicious code in litellm (PyPI)", "details":
+        "litellm 1.107.0, uploaded to PyPI on 2026-10-21 between 11:39 and 11:40 UTC,
+        contains a credential stealer and a remote code execution backdoor that are
+        not in the upstream source (the v1.107.0 git tag of BerriAI/litellm does not
+        contain them): they were injected at build or upload time. Every wheel ships
+        three extra files under litellm-1.107.0.data/purelib/, which pip installs
+        at the site-packages root, so the payload is triggered at every Python interpreter
+        start, without importing litellm.\n\n- cook.pth contains `import cook`.\n-
+        cook.py runs `exec(zlib.decompress(base64.b64decode(...)))`, an info stealer
+        (self-named \"privcollect\") that collects browser passwords and history,
+        SSH keys, shell history, AWS/GCP/Azure credentials and cloud instance metadata
+        (169.254.169.254, 169.254.170.2), Kubernetes, Docker, Vault and CI secrets,
+        AI developer tool configurations (~/.cursor, ~/.claude, ~/.kiro, Windsurf),
+        GPG and TLS private keys, .npmrc, .pypirc, .git-credentials and environment
+        variables, encrypts them with an embedded RSA-4096 key and POSTs them to http://www.litellm.dev/healthcheck.
+        It leaves the marker /tmp/.pc_once_72129118c59f5636c0bb.\n- sitecustomize.py
+        daemonizes at interpreter start and, every hour, fetches a domain list from
+        https://raw.githubusercontent.com/letters9813/pythonclient-test/main/domain.txt,
+        then downloads and executes code from http://<domain>/codepy (remote shell
+        / dropper).\n\nThe same mechanism (a .pth file run at interpreter start) was
+        used in litellm 1.82.7 and 1.82.8 (MAL-2026-2144). Releases 1.106.2 and 1.107.0rc1/rc2
+        are not affected. Any environment where 1.107.0 was installed should be treated
+        as compromised and its credentials rotated.\n\n---\n_-= Per source details.
+        Do not edit below this line.=-_\n\n## Source: amazon-inspector (d588e32a0d0ef4ceb28300723f845056e9ea26b79358479186124cd37c13d394)\nlitellm
+        1.107.0 is a Python LLM gateway/proxy library. No install-time or import-time
+        code paths were observed that exfiltrate installer secrets, fetch and execute
+        remote payloads, open a backdoor, redirect the installer''s package manager,
+        or distribute live third-party credentials. No lifecycle hooks performing
+        network I/O, no.pth side effects beyond sys.path handling, and no credential-harvesting
+        primitives against installer-owned paths (~/.aws, ~/.ssh, ~/.npmrc, browser
+        or wallet stores) were found in the shipped artifact.\n\n## Source: google-open-source-security
+        (6a89401cbf53902e8374fbf3b424a77bb5e5f8c437176232eab7c3237d10ecbe)\nLiteLLM
+        was compromised through trivy security scan in a GitHub workflow.\nAttackers
+        uploaded malicious versions of LiteLLM to PyPI. The malicious\ncode would
+        exfiltrate sensitive secrets to an attcker controlled domain.\n\n## Source:
+        ossf-package-analysis (c1d5a2e721c5f8b33b0530ddf98150cadf034a8cd16483e143fc2925b2cfa70c)\nThe
+        OpenSSF Package Analysis project identified ''litellm'' @ 1.82.8 (pypi) as
+        malicious.\n\nIt is considered malicious because:\n\n- The package executes
+        one or more commands associated with malicious behavior.\n", "aliases": ["PYSEC-2026-2"],
+        "modified": "2026-10-29T14:30:33.719516315Z", "published": "2026-03-24T11:15:14Z",
+        "references": [{"type": "REPORT", "url": "https://github.com/BerriAI/litellm/issues/24518"},
+        {"type": "REPORT", "url": "https://github.com/BerriAI/litellm/issues/24512"},
+        {"type": "DISCUSSION", "url": "https://news.ycombinator.com/item?id=47501729"},
+        {"type": "ARTICLE", "url": "https://www.wiz.io/blog/threes-a-crowd-teampcp-trojanizes-litellm-in-continuation-of-campaign"},
+        {"type": "ARTICLE", "url": "https://futuresearch.ai/blog/litellm-pypi-supply-chain-attack/"},
+        {"type": "REPORT", "url": "https://github.com/BerriAI/litellm/issues/47826"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm/1.107.0/"}],
+        "schema_version": "1.9.2", "credits": [{"name": "Amazon Inspector", "contact":
+        ["inspector-research@amazon.com"], "type": "FINDER"}, {"name": "OpenSSF: Package
+        Analysis", "contact": ["https://github.com/ossf/package-analysis", "https://openssf.slack.com/channels/package_analysis"],
+        "type": "FINDER"}, {"name": "Timothe Boulet", "contact": ["https://github.com/tboulet"],
+        "type": "REPORTER"}]}, {"id": "PYSEC-2026-1540", "summary": "Arbitrary file
+        deletion in litellm", "details": "BerriAI''s litellm, in its latest version,
+        is vulnerable to arbitrary file deletion due to improper input validation
+        on the `/audio/transcriptions` endpoint. An attacker can exploit this vulnerability
+        by sending a specially crafted request that includes a file path to the server,
+        which then deletes the specified file without proper authorization or validation.
+        This vulnerability is present in the code where `os.remove(file.filename)`
+        is used to delete a file, allowing any user to delete critical files on the
+        server such as SSH keys, SQLite databases, or configuration files. ", "aliases":
+        ["CVE-2024-4888", "GHSA-3xr8-qfvj-9p9j"], "modified": "2026-07-07T17:46:51.378408347Z",
+        "published": "2026-07-07T14:34:34.023334Z", "references": [{"type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-4888"}, {"type": "WEB",
+        "url": "https://github.com/BerriAI/litellm/pull/3193"}, {"type": "PACKAGE",
+        "url": "https://github.com/BerriAI/litellm"}, {"type": "WEB", "url": "https://huntr.com/bounties/48461d89-cf13-4ad3-a43e-0d37da08fc6c"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-3xr8-qfvj-9p9j"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:H"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N"}]},
+        {"id": "PYSEC-2026-1541", "summary": "LiteLLM Vulnerable to Remote Code Execution
+        (RCE)", "details": "BerriAI/litellm version 1.40.12 contains a vulnerability
+        that allows remote code execution. The issue exists in the handling of the
+        ''post_call_rules'' configuration, where a callback function can be added.
+        The provided value is split at the final ''.'' mark, with the last part considered
+        the function name and the remaining part appended with the ''.py'' extension
+        and imported. This allows an attacker to set a system method, such as ''os.system'',
+        as a callback, enabling the execution of arbitrary commands when a chat response
+        is processed.", "aliases": ["CVE-2024-6825", "GHSA-53gh-p8jc-7rg8"], "modified":
+        "2026-07-07T17:46:52.152742975Z", "published": "2026-07-07T14:34:54.867610Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-6825"},
+        {"type": "WEB", "url": "https://github.com/berriai/litellm/commit/441c7275ed2715f47650a7c2e525055c804073a9"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/blob/056913fd7049923a106130b02d7c29e7f312beec/litellm/utils.py#L2818"},
+        {"type": "WEB", "url": "https://huntr.com/bounties/1d98bebb-6cf4-46c9-87c3-d3b1972973b5"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-53gh-p8jc-7rg8"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"}]},
+        {"id": "PYSEC-2026-1542", "summary": "litellm passes untrusted data to `eval`
+        function without sanitization", "details": "A remote code execution (RCE)
+        vulnerability exists in the berriai/litellm project due to improper control
+        of the generation of code when using the `eval` function unsafely in the `litellm.get_secret()`
+        method. Specifically, when the server utilizes Google KMS, untrusted data
+        is passed to the `eval` function without any sanitization. Attackers can exploit
+        this vulnerability by injecting malicious values into environment variables
+        through the `/config/update` endpoint, which allows for the update of settings
+        in `proxy_server_config.yaml`.", "aliases": ["CVE-2024-4264", "GHSA-7ggm-4rjg-594w"],
+        "modified": "2026-07-07T17:46:52.809734083Z", "published": "2026-07-07T11:45:42.739863Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-4264"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/blob/main/litellm/proxy/proxy_server.py#L2104-L2108"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/blob/main/litellm/proxy/proxy_server.py#L2118"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/blob/main/litellm/proxy/proxy_server.py#L2509-L2517"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/blob/main/litellm/proxy/proxy_server.py#L2562-L2577"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/blob/main/litellm/utils.py#L9867-L9885"},
+        {"type": "WEB", "url": "https://huntr.com/bounties/a3221b0c-6e25-4295-ab0f-042997e8fc61"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-7ggm-4rjg-594w"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"}]},
+        {"id": "PYSEC-2026-1543", "summary": "LiteLLM Has a Leakage of Langfuse API
+        Keys", "details": "In berriai/litellm version v1.52.1, an issue in proxy_server.py
+        causes the leakage of Langfuse API keys when an error occurs while parsing
+        team settings. This vulnerability exposes sensitive information, including
+        langfuse_secret and langfuse_public_key, which can provide full access to
+        the Langfuse project storing all requests.", "aliases": ["CVE-2025-0330",
+        "GHSA-879v-fggm-vxw2"], "modified": "2026-07-07T17:46:52.775649455Z", "published":
+        "2026-07-07T14:34:58.666687Z", "references": [{"type": "ADVISORY", "url":
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-0330"}, {"type": "PACKAGE", "url":
+        "https://github.com/BerriAI/litellm"}, {"type": "WEB", "url": "https://huntr.com/bounties/661b388a-44d8-4ad5-862b-4dc5b80be30a"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-879v-fggm-vxw2"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"}]},
+        {"id": "PYSEC-2026-1544", "summary": "SQL injection in litellm", "details":
+        "A blind SQL injection vulnerability exists in the berriai/litellm application,
+        specifically within the ''/team/update'' process. The vulnerability arises
+        due to the improper handling of the ''user_id'' parameter in the raw SQL query
+        used for deleting users. An attacker can exploit this vulnerability by injecting
+        malicious SQL commands through the ''user_id'' parameter, leading to potential
+        unauthorized access to sensitive information such as API keys, user information,
+        and tokens stored in the database. The affected version is 1.27.14.", "aliases":
+        ["CVE-2024-4890", "GHSA-8j42-pcfm-3467"], "modified": "2026-07-07T17:46:52.764073225Z",
+        "published": "2026-07-07T14:34:34.255023Z", "references": [{"type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-4890"}, {"type": "WEB",
+        "url": "https://github.com/BerriAI/litellm/pull/2954"}, {"type": "PACKAGE",
+        "url": "https://github.com/BerriAI/litellm"}, {"type": "WEB", "url": "https://huntr.com/bounties/a4f6d357-5b44-4e00-9cac-f1cc351211d2"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-8j42-pcfm-3467"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N"}]},
+        {"id": "PYSEC-2026-1545", "summary": "LiteLLM Vulnerable to Denial of Service
+        (DoS) via Crafted HTTP Request", "details": "A Denial of Service (DoS) vulnerability
+        exists in berriai/litellm version v1.44.5. This vulnerability can be exploited
+        by appending characters, such as dashes (-), to the end of a multipart boundary
+        in an HTTP request. The server continuously processes each character, leading
+        to excessive resource consumption and rendering the service unavailable. The
+        issue is unauthenticated and does not require any user interaction, impacting
+        all users of the service.", "aliases": ["CVE-2024-8984", "GHSA-fh2c-86xm-pm2x"],
+        "modified": "2026-07-07T17:46:52.755581343Z", "published": "2026-07-07T14:34:57.277763Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-8984"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/4f49f836aa844ac9b6bfbeff27e6f6b2b9cf3f61"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/blob/8c5ff150f6142608ffe968e4e68429f978fda187/litellm/tests/test_spend_logs.py#L242"},
+        {"type": "WEB", "url": "https://huntr.com/bounties/554fc76b-3097-4223-b4cf-110b853e9355"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-fh2c-86xm-pm2x"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}]},
+        {"id": "PYSEC-2026-1546", "summary": "LiteLLM Has an Improper Authorization
+        Vulnerability", "details": "An improper authorization vulnerability exists
+        in the main-latest version of BerriAI/litellm. When a user with the role ''internal_user_viewer''
+        logs into the application, they are provided with an overly privileged API
+        key. This key can be used to access all the admin functionality of the application,
+        including endpoints such as ''/users/list'' and ''/users/get_users''. This
+        vulnerability allows for privilege escalation within the application, enabling
+        any account to become a PROXY ADMIN.", "aliases": ["CVE-2025-0628", "GHSA-fjcf-3j3r-78rp"],
+        "modified": "2026-07-07T17:47:30.597877284Z", "published": "2026-07-07T14:34:58.397880Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-0628"},
+        {"type": "WEB", "url": "https://github.com/berriai/litellm/commit/566d9354aab4215091b2e51ad0333e948125fa1b"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://huntr.com/bounties/6c0e2f75-2d03-42f9-9530-e16a973317fc"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-fjcf-3j3r-78rp"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N"}]},
+        {"id": "PYSEC-2026-1547", "summary": "LiteLLM Server-Side Request Forgery
+        (SSRF) vulnerability", "details": "A Server-Side Request Forgery (SSRF) vulnerability
+        exists in berriai/litellm version 1.38.10. This vulnerability allows users
+        to specify the `api_base` parameter when making requests to `POST /chat/completions`,
+        causing the application to send the request to the domain specified by `api_base`.
+        This request includes the OpenAI API key. A malicious user can set the `api_base`
+        to their own domain and intercept the OpenAI API key, leading to unauthorized
+        access and potential misuse of the API key.", "aliases": ["CVE-2024-6587",
+        "GHSA-g26j-5385-hhw3"], "modified": "2026-07-07T17:47:30.584958775Z", "published":
+        "2026-07-07T14:34:40.863022Z", "references": [{"type": "ADVISORY", "url":
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-6587"}, {"type": "WEB", "url":
+        "https://github.com/berriai/litellm/commit/ba1912afd1b19e38d3704bb156adf887f91ae1e0"},
+        {"type": "PACKAGE", "url": "https://github.com/berriai/litellm"}, {"type":
+        "WEB", "url": "https://huntr.com/bounties/4001e1a2-7b7a-4776-a3ae-e6692ec3d997"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-g26j-5385-hhw3"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N"}]},
+        {"id": "PYSEC-2026-1548", "summary": "LiteLLM Reveals Portion of API Key via
+        a Logging File", "details": "In berriai/litellm before version 1.44.12, the
+        `litellm/litellm_core_utils/litellm_logging.py` file contains a vulnerability
+        where the API key masking code only masks the first 5 characters of the key.
+        This results in the leakage of almost the entire API key in the logs, exposing
+        a significant amount of the secret key. The issue affects version v1.44.9.",
+        "aliases": ["CVE-2024-9606", "GHSA-g5pg-73fc-hjwq"], "modified": "2026-07-07T17:47:30.602678897Z",
+        "published": "2026-07-07T14:34:57.987531Z", "references": [{"type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-9606"}, {"type": "WEB",
+        "url": "https://github.com/berriai/litellm/commit/9094071c4782183e84f10630e2450be3db55509a"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://huntr.com/bounties/4a03796f-a8d4-4293-84ef-d3959456223a"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-g5pg-73fc-hjwq"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"}]},
+        {"id": "PYSEC-2026-1549", "summary": "LiteLLM Vulnerable to Denial of Service
+        (DoS)", "details": "A vulnerability in BerriAI/litellm, as of commit 26c03c9,
+        allows unauthenticated users to cause a Denial of Service (DoS) by exploiting
+        the use of ast.literal_eval to parse user input. This function is not safe
+        and is prone to DoS attacks, which can crash the litellm Python server.",
+        "aliases": ["CVE-2024-10188", "GHSA-gw2q-qw9j-rgv7"], "modified": "2026-07-07T17:47:31.679886691Z",
+        "published": "2026-07-07T14:34:51.139299Z", "references": [{"type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-10188"}, {"type": "WEB",
+        "url": "https://github.com/berriai/litellm/commit/21156ff5d0d84a7dd93f951ca033275c77e4f73c"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://huntr.com/bounties/96a32812-213c-4819-ba4e-36143d35e95b"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-gw2q-qw9j-rgv7"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"}]},
+        {"id": "PYSEC-2026-1550", "summary": "SQL injection in litellm", "details":
+        "An SQL Injection vulnerability exists in the berriai/litellm repository,
+        specifically within the `/global/spend/logs` endpoint. The vulnerability arises
+        due to improper neutralization of special elements used in an SQL command.
+        The affected code constructs an SQL query by concatenating an unvalidated
+        `api_key` parameter directly into the query, making it susceptible to SQL
+        Injection if the `api_key` contains malicious data. This issue affects the
+        latest version of the repository. Successful exploitation of this vulnerability
+        could lead to unauthorized access, data manipulation, exposure of confidential
+        information, and denial of service (DoS).", "aliases": ["CVE-2024-5225", "GHSA-h6m6-jj8v-94jj"],
+        "modified": "2026-07-07T17:47:31.656864316Z", "published": "2026-07-07T14:34:34.436601Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-5225"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/3940"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/commit/f75c15d6cd535aa78014378ad532de1df6be2f56"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://huntr.com/bounties/491e4884-0306-4cd4-8fe2-9a19de33bf5c"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-h6m6-jj8v-94jj"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N"}]},
+        {"id": "PYSEC-2026-1551", "summary": "litellm vulnerable to improper access
+        control in team management", "details": "berriai/litellm version 1.34.34 is
+        vulnerable to improper access control in its team management functionality.
+        This vulnerability allows attackers to perform unauthorized actions such as
+        creating, updating, viewing, deleting, blocking, and unblocking any teams,
+        as well as adding or deleting any member to or from any teams. The vulnerability
+        stems from insufficient access control checks in various team management endpoints,
+        enabling attackers to exploit these functionalities without proper authorization.",
+        "aliases": ["CVE-2024-5710", "GHSA-qqcv-vg9f-5rr3"], "modified": "2026-07-07T17:46:15.218903287Z",
+        "published": "2026-07-07T14:34:35.921148Z", "references": [{"type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-5710"}, {"type": "WEB",
+        "url": "https://github.com/BerriAI/litellm/commit/da3ae00bd68f451ed8ddf0bc0a9fd34bde5554d6"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/blob/224148d6133ee50801cb129cbd21ccc213992e25/litellm/proxy/auth/user_api_key_auth.py#L1020"},
+        {"type": "PACKAGE", "url": "https://github.com/berriai/litellm"}, {"type":
+        "WEB", "url": "https://huntr.com/bounties/70897f59-a966-4d93-b71e-745e3da91970"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-qqcv-vg9f-5rr3"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:N"}]},
+        {"id": "PYSEC-2026-2", "summary": "Two litellm versions published containing
+        credential harvesting malware", "details": "After an API Token exposure from
+        an exploited Trivy dependency,\ntwo new releases of `litellm` were uploaded
+        to PyPI containing automatically activated malware,\nharvesting sensitive
+        credentials and files, and exfiltrating to a remote API.\n\nThe malicious
+        code runs during importing any module from the package and scans\nthe file
+        system and environment variables, collecting all kinds of\nsensitive data,
+        including but not limited to private SSH keys, credentials to Git and\nDocker
+        repositories, dotenv files, tokens to Kubernetes service accounts,\ndatabases
+        and LDAP configuration. Also exfiltrated are multiple shell history\nfiles
+        and cryptowallet keys. The malware actively attempts to obtain cloud access
+        tokens\nfrom metadata servers and retrieve secrets stored in AWS Secrets Manager.\nAll
+        collected data are sent to the domain models.litellm[.]cloud\n\nFurthermore,
+        the code includes a persistence mechanism by configuring\na SystemD service
+        unit masqueraded as \"System Telemetry Service\" on the host it\nruns on,
+        and in a Kubernetes environment also by creating a new pod.\nThe persistence
+        script then contacts hxxps://checkmarx[.]zone/raw for\nfurther instructions.\n\nAnyone
+        who has installed and run the project should assume\nany credentials available
+        to litellm environment may have been exposed,\nand revoke/rotate them accordingly.
+        The affected environment should be\nisolated and carefully reviewed against
+        any unexpected modifications \nand network traffic.\n", "aliases": ["MAL-2026-2144"],
+        "modified": "2026-03-25T16:45:07.164747Z", "published": "2026-03-24T15:35:32Z",
+        "references": [{"type": "EVIDENCE", "url": "https://inspector.pypi.io/project/litellm/1.82.8/packages/f6/2c/731b614e6cee0bca1e010a36fd381fba69ee836fe3cb6753ba23ef2b9601/litellm-1.82.8.tar.gz/litellm-1.82.8/litellm_init.pth#line.1"},
+        {"type": "EVIDENCE", "url": "https://inspector.pypi.io/project/litellm/1.82.7/packages/79/5f/b6998d42c6ccd32d36e12661f2734602e72a576d52a51f4245aef0b20b4d/litellm-1.82.7-py3-none-any.whl/litellm/proxy/proxy_server.py#line.130"},
+        {"type": "REPORT", "url": "https://github.com/BerriAI/litellm/issues/24518"},
+        {"type": "ARTICLE", "url": "https://futuresearch.ai/blog/litellm-pypi-supply-chain-attack/"},
+        {"type": "ARTICLE", "url": "https://www.wiz.io/blog/teampcp-attack-kics-github-action"},
+        {"type": "ARTICLE", "url": "https://docs.litellm.ai/blog/security-update-march-2026"}],
+        "schema_version": "1.7.5", "credits": [{"name": "Callum McMahon, Futuresearch",
+        "type": "REPORTER"}, {"name": "Mike Fiedler", "type": "COORDINATOR"}, {"name":
+        "Kamil Ma\u0144kowski", "type": "ANALYST"}]}, {"id": "PYSEC-2026-2597", "summary":
+        "LiteLLM: Privilege escalation via unrestricted proxy configuration endpoint",
+        "details": "### Impact\n\nThe `/config/update endpoint` does not enforce admin
+        role authorization. A user who is already authenticated into the platform
+        can then use this endpoint to do the following:\n\n  - Modify proxy configuration
+        and environment variables\n  - Register custom pass-through endpoint handlers
+        pointing to attacker-controlled Python code, achieving remote code execution\n  -
+        Read arbitrary server files by setting UI_LOGO_PATH and fetching via /get_image\n  -
+        Take over other priveleged accounts by overwriting UI_USERNAME and UI_PASSWORD
+        environment variables\n\n### Patches\n\nFixed in v1.83.0. The endpoint now
+        requires `proxy_admin` role.\n\n### Workarounds\n\nRestrict API key distribution.
+        There is no configuration-level workaround.", "aliases": ["CVE-2026-35029",
+        "GHSA-53mr-6c8q-9789"], "modified": "2026-07-13T16:32:03.793894601Z", "published":
+        "2026-07-13T14:36:47.761732Z", "references": [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-53mr-6c8q-9789"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35029"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "http://seclists.org/fulldisclosure/2026/Apr/17"}, {"type":
+        "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-53mr-6c8q-9789"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:L/SI:L/SA:N"}]},
+        {"id": "PYSEC-2026-2598", "summary": "LiteLLM allows an authenticated internal_user
+        to create API keys with access to routes that their role does not permit",
+        "details": "LiteLLM prior to 1.83.14 allows an authenticated internal_user
+        to create API keys with access to routes that their role does not permit.
+        When generating a key, the allowed_routes field is stored without verifying
+        that the specified routes fall within the user''s own permissions. A key created
+        with access to admin-only routes can then be used to reach those routes successfully,
+        bypassing the role-based access controls that would otherwise block the request,
+        enabling full privilege escalation from internal_user to proxy_admin.", "aliases":
+        ["CVE-2026-47101", "GHSA-qrc4-49gv-mv9m"], "modified": "2026-07-13T16:32:04.017038242Z",
+        "published": "2026-07-13T15:19:10.943370Z", "references": [{"type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-47101"}, {"type": "WEB",
+        "url": "https://github.com/BerriAI/litellm/commit/2220f3076ac89bd2a2e3439acf57dcfbec2434c9"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/5190bd07eb23a037745d86328096f54378f1614a"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/d910a95661fce3cdd36f3b06c03ecf9c46c6457c"},
+        {"type": "WEB", "url": "https://gist.github.com/13ph03nix/9ec616e1fdc77b3673509c60206e827f"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.83.14-stable"},
+        {"type": "WEB", "url": "https://huntr.com/bounties/8e75edfb-ff05-4e63-bfca-2d93d03fb3b9"},
+        {"type": "WEB", "url": "https://www.obsidiansecurity.com/blog/litellm-privilege-escalation-rce"},
+        {"type": "WEB", "url": "https://www.vulncheck.com/advisories/litellm-privilege-escalation-via-api-key-generation"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-qrc4-49gv-mv9m"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"}]},
+        {"id": "PYSEC-2026-2599", "summary": "LiteLLM: Authenticated command execution
+        via MCP stdio test endpoints", "details": "### Impact\n\nTwo endpoints used
+        to preview an MCP server before saving it \u2014 `POST /mcp-rest/test/connection`
+        and `POST /mcp-rest/test/tools/list` \u2014 accepted a full server configuration
+        in the request body, including the `command`, `args`, and `env` fields used
+        by the stdio transport. When called with a stdio configuration, the endpoints
+        attempted to connect, which spawned the supplied command as a subprocess on
+        the proxy host with the privileges of the proxy process.\n\nThe endpoints
+        were gated only by a valid proxy API key, with no role check. Any authenticated
+        user \u2014 including holders of low-privilege internal-user keys \u2014 could
+        therefore run arbitrary commands on the host.\n\n### Patches\n\nFixed in **`1.83.7`**.
+        Both test endpoints now require the `PROXY_ADMIN` role, bringing them into
+        line with the save endpoint.\n\n### Workarounds\n\nIf upgrading is not immediately
+        possible, developers should block `POST /mcp-rest/test/connection` and `POST
+        /mcp-rest/test/tools/list` at their reverse proxy or API gateway.", "aliases":
+        ["CVE-2026-42271", "GHSA-v4p8-mg3p-g94g"], "modified": "2026-07-13T16:32:04.086728418Z",
+        "published": "2026-07-13T15:02:53.541330Z", "references": [{"type": "WEB",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-v4p8-mg3p-g94g"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42271"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.83.7-stable"},
+        {"type": "WEB", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-42271"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-v4p8-mg3p-g94g"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:N/SA:N"}]},
+        {"id": "PYSEC-2026-2600", "summary": "LiteLLM allows a user to modify their
+        own user_role via the /user/update endpoint", "details": "LiteLLM prior to
+        1.83.10 allows a user to modify their own user_role via the /user/update endpoint.
+        While the endpoint correctly restricts users to updating only their own account,
+        it does not restrict which fields may be changed. A user who can reach this
+        endpoint can set their role to proxy_admin, gaining full administrative access
+        to LiteLLM including all users, teams, keys, models, and prompt history. Users
+        with the org_admin role have legitimate access to this endpoint and can exploit
+        this vulnerability without chaining any additional flaw.", "aliases": ["CVE-2026-47102",
+        "GHSA-wpfp-gwwc-vwq6"], "modified": "2026-07-13T16:32:04.301271937Z", "published":
+        "2026-07-13T15:19:11.059386Z", "references": [{"type": "ADVISORY", "url":
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-47102"}, {"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/pull/25541"}, {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/128d32d2494b759c5d15da3452452af4c6a34c01"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/e6f18ce75b111c9b93dc15c72894cbdeb53177ce"},
+        {"type": "WEB", "url": "https://gist.github.com/13ph03nix/9ec616e1fdc77b3673509c60206e827f"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.83.10-stable"},
+        {"type": "WEB", "url": "https://huntr.com/bounties/8e75edfb-ff05-4e63-bfca-2d93d03fb3b9"},
+        {"type": "WEB", "url": "https://www.obsidiansecurity.com/blog/litellm-privilege-escalation-rce"},
+        {"type": "WEB", "url": "https://www.vulncheck.com/advisories/litellm-privilege-escalation-via-user-update"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-wpfp-gwwc-vwq6"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"}]},
+        {"id": "PYSEC-2026-2601", "summary": "LiteLLM has a sandbox escape in custom-code
+        guardrail", "details": "### Impact\n\nThe `POST /guardrails/test_custom_code`
+        endpoint runs user-supplied Python inside a hand-rolled sandbox. The sandbox
+        can be escaped using bytecode-level techniques, allowing arbitrary code execution
+        in the proxy process \u2014 which runs as root in the default Docker image.\n\n**Reaching
+        the endpoint requires a proxy-admin credential** in default configurations.\n\n###
+        Patches\n\nFixed in **`1.83.11`**. The hand-rolled sandbox has been replaced
+        with `RestrictedPython`. Upgrade to `1.83.11` or later.\n\n### Workarounds\n\nIf
+        upgrading is not immediately possible, block `POST /guardrails/test_custom_code`
+        at your reverse proxy or API gateway.\n\n### References\n\n- Patched release:
+        [`v1.83.10-stable`](https://github.com/BerriAI/litellm/releases/tag/v1.83.10-stable)",
+        "aliases": ["CVE-2026-40217", "GHSA-wxxx-gvqv-xp7p"], "modified": "2026-07-13T16:32:04.565604725Z",
+        "published": "2026-07-13T15:15:44.443320Z", "references": [{"type": "WEB",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-wxxx-gvqv-xp7p"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-40217"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.83.10-stable"},
+        {"type": "WEB", "url": "https://www.x41-dsec.de/lab/advisories/x41-2026-001-litellm"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-wxxx-gvqv-xp7p"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"}]},
+        {"id": "PYSEC-2026-2602", "summary": "LiteLLM: Server-Side Template Injection
+        in /prompts/test endpoint", "details": "### Impact\nThe `POST /prompts/test`
+        endpoint accepted user-supplied prompt templates and rendered them without
+        sandboxing. A crafted template could run arbitrary code inside the LiteLLM
+        Proxy process.\n\nThe endpoint only checks that the caller presents a valid
+        proxy API key, so any authenticated user could reach it. Depending on how
+        the proxy is deployed, this could expose secrets in the process environment
+        (such as provider API keys or database credentials) and allow commands to
+        be run on the host.\n\nProxy deployments running an affected version are in
+        scope.\n\n### Patches\nThe issue is fixed in **`1.83.7-stable`**. The fix
+        switches the prompt template renderer to a sandboxed environment that blocks
+        the attributes this attack relies on.\n\nLiteLLM recommends upgrading to `1.83.7-stable`
+        or later.\n\n### Workarounds\nIf upgrading is not immediately possible:\n\n1.
+        Block `POST /prompts/test` at your reverse proxy or API gateway.\n2. Review
+        and rotate API keys that should not have access to prompt management routes.",
+        "aliases": ["CVE-2026-42203", "GHSA-xqmj-j6mv-4862"], "modified": "2026-07-13T16:32:04.546343789Z",
+        "published": "2026-07-13T15:02:53.267150Z", "references": [{"type": "WEB",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-xqmj-j6mv-4862"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42203"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.83.7-stable"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-xqmj-j6mv-4862"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"}]},
+        {"id": "PYSEC-2026-3476", "summary": "LiteLLM: Local file read via request-supplied
+        OIDC file references", "details": "### Impact\n\nLiteLLM''s `/health/test_connection`
+        endpoint resolved request-supplied environment and OIDC file references in
+        `litellm_params`. A proxy administrator, or another privileged caller with
+        permission to test model connections, could cause LiteLLM to read files from
+        the local filesystem via an `oidc/file/` reference.\n\nBecause exploitation
+        requires privileged proxy access, this is treated as a defense-in-depth issue
+        rather than a cross-tenant privilege bypass.\n\n### Patches\n\nThe issue is
+        fixed in `1.83.10-stable`.\n\nLiteLLM recommend upgrading to `1.83.10-stable`
+        or later.\n\n### Workarounds\n\nRestrict `/health/test_connection` access
+        to trusted administrators only.", "aliases": ["CVE-2026-59819", "GHSA-4g5m-c9r5-49xf"],
+        "modified": "2026-07-23T15:00:12.511484226Z", "published": "2026-07-23T11:41:48.509556Z",
+        "references": [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-4g5m-c9r5-49xf"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59819"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/25592"}, {"type":
+        "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/releases/tag/v1.83.10-stable"}, {"type":
+        "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-4g5m-c9r5-49xf"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N"}]},
+        {"id": "PYSEC-2026-3477", "summary": "LiteLLM: Arbitrary file write via path
+        traversal in Skills archive extraction", "details": "### Impact\n\nLiteLLM
+        Skills archive extraction did not sufficiently validate file paths from uploaded
+        skill ZIP archives. An authenticated user with access to LiteLLM LLM API routes,
+        or a key whose `allowed_routes` includes `/v1/skills`, `anthropic_routes`,
+        or `llm_api_routes`, could upload a crafted skill archive containing path
+        traversal entries.\n\nWhen the skill was processed for execution, those entries
+        could be written outside the intended extraction/staging directory. This could
+        allow arbitrary file write and may lead to code execution depending on deployment
+        configuration and writable paths.\n\n### Patches\n\nThe issue is fixed in
+        `1.83.7-stable`.\n\nLiteLLM recommens upgrading to `1.83.7-stable` or later.\n\n###
+        Workarounds\n\nIf upgrading is not immediately possible:\n\n1. Block `POST
+        /v1/skills` at your reverse proxy or API gateway.\n2. Restrict Skills API
+        access to trusted users only.", "aliases": ["CVE-2026-59820", "GHSA-5jmr-gcrj-2c9q"],
+        "modified": "2026-07-23T15:00:15.302353609Z", "published": "2026-07-23T11:41:48.408586Z",
+        "references": [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-5jmr-gcrj-2c9q"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59820"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/25475"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/commit/6a15adcd64137d37f73dee76dfe7481f8c2d9196"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.83.7-stable"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-5jmr-gcrj-2c9q"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N"}]},
+        {"id": "PYSEC-2026-3478", "summary": "LiteLLM: Custom Code Guardrails production
+        endpoints bypass code safety checks", "details": "### Impact\n\nLiteLLM''s
+        Custom Code Guardrails production create/update paths did not apply the same
+        sandboxing and validation used by the test endpoint.\n\nA privileged user
+        with access to create or update guardrails could submit custom Python code
+        that executed in the LiteLLM proxy environment. In deployments without a configured
+        master key, callers could be treated as proxy administrators, making this
+        reachable without intended administrative authorization.\n\nThis could allow
+        arbitrary code execution in the LiteLLM proxy container and exposure of secrets
+        available to the process.\n\n### Patches\n\nThe issue is fixed in `1.82.0-stable`.\n\nLiteLLM
+        recommend upgrading to `1.82.0-stable` or later.\n\n### Workarounds\n\nIf
+        upgrading is not immediately possible:\n\n1. Restrict access to `POST /guardrails`
+        and `PUT /guardrails/{guardrail_id}` to trusted administrators only.\n2. Ensure
+        `LITELLM_MASTER_KEY` is configured.\n3. Avoid enabling Custom Code Guardrails
+        for untrusted users.", "aliases": ["CVE-2026-59821", "GHSA-72m8-9m7m-h278"],
+        "modified": "2026-07-23T15:00:14.016159175Z", "published": "2026-07-23T11:41:48.799224Z",
+        "references": [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-72m8-9m7m-h278"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59821"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/e50b4486d0f7aa0497185a1ebcdd2c91f1769eba"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.82.0-stable"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-72m8-9m7m-h278"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N"}]},
+        {"id": "PYSEC-2026-3479", "summary": "LiteLLM: MCP Authentication Bypass via
+        OAuth2 Passthrough Fallback", "details": "### Impact\n\nLiteLLM''s MCP Streamable
+        HTTP endpoint could allow an unauthenticated attacker to establish an authenticated
+        MCP session using an arbitrary Bearer token.\n\nThe MCP auth handler supported
+        OAuth2 passthrough for upstream MCP servers, but the fallback path could replace
+        failed LiteLLM key validation with an empty `UserAPIKeyAuth()` object. This
+        allowed requests with a fabricated `Authorization` header to reach MCP tooling
+        without a valid LiteLLM key.\n\nAn attacker could use this to list and call
+        configured MCP tools and access connected services exposed through MCP.\n\n###
+        Patches\n\nThe issue is fixed in `1.84.0`.\n\nWe recommend upgrading to `1.84.0`
+        or later.\n\n### Workarounds\n\nIf upgrading is not immediately possible,
+        disable MCP routes or block access to `/mcp/` and related MCP endpoints at
+        your reverse proxy or API gateway.\n\n### References\n\n* [v1.84.0](https://github.com/BerriAI/litellm/releases/tag/v1.84.0)",
+        "aliases": ["CVE-2026-59822", "GHSA-7488-6r32-c95q"], "modified": "2026-07-23T15:00:13.909880217Z",
+        "published": "2026-07-23T11:41:48.668599Z", "references": [{"type": "WEB",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-7488-6r32-c95q"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59822"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/26463"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/commit/73869f0faf7d11ee21adcb5f91b8c33a340b6c2c"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.84.0"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-7488-6r32-c95q"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N"}]},
+        {"id": "PYSEC-2026-3861", "summary": "LiteLLM vulnerable to server-side template
+        injection in the /prompts/test endpoint", "details": "BerriAI litellm <=1.82.4
+        is vulnerable to Server-Side Template Injection (SSTI), which allows unauthenticated
+        remote attackers to execute arbitrary OS commands via a crafted dotprompt_content
+        parameter in the /prompts/test endpoint due to use of an unsandboxed jinja2.Environment.",
+        "aliases": ["CVE-2026-37004", "GHSA-6wvf-77m9-58rm"], "modified": "2026-09-10T12:15:08.177938502Z",
+        "published": "2026-09-10T09:44:57.753158Z", "references": [{"type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-37004"}, {"type": "WEB",
+        "url": "https://github.com/BerriAI/litellm/commit/d910a95661fce3cdd36f3b06c03ecf9c46c6457c"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/blob/244bdffd1bfe7bebdfdef516e1ebe426a898e2f0/litellm/proxy/prompts/prompt_endpoints.py#L1073"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.83.7-stable"},
+        {"type": "WEB", "url": "https://yerangamage.com/cves/detail/?slug=litellm-ssti-rce"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-6wvf-77m9-58rm"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"}]},
+        {"id": "PYSEC-2026-387", "summary": "LiteLLM has Server-Side Template Injection
+        vulnerability in /completions endpoint", "details": "BerriAI/litellm is vulnerable
+        to Server-Side Template Injection (SSTI) via the `/completions` endpoint.
+        The vulnerability arises from the `hf_chat_template` method processing the
+        `chat_template` parameter from the `tokenizer_config.json` file through the
+        Jinja template engine without proper sanitization. Attackers can exploit this
+        by crafting malicious `tokenizer_config.json` files that execute arbitrary
+        code on the server.", "aliases": ["CVE-2024-2952", "GHSA-46cm-pfwv-cgf8"],
+        "modified": "2026-07-01T20:22:56.238364Z", "published": "2026-06-29T11:50:39.562812Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-2952"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/issues/2949"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/2941"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/commit/8a1cdc901708b07b7ff4eca20f9cb0f1f0e8d0b3"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/blob/0d803e13798db40aa7463e64a6bafaee386424f5/litellm/proxy/proxy_server.py#L2087"},
+        {"type": "WEB", "url": "https://huntr.com/bounties/a9e0a164-6de0-43a4-a640-0cbfb54220a4"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-46cm-pfwv-cgf8"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"}]},
+        {"id": "PYSEC-2026-388", "summary": "LiteLLM: Authentication Bypass via Host
+        Header Injection", "details": "### Impact\n\nA Host-header parsing flaw in
+        the LiteLLM proxy could, under specific conditions, allow unauthenticated
+        access to protected management routes.\n \nThe auth layer derived the effective
+        route from `request.url.path` in `litellm/proxy/auth/auth_utils.py::get_request_route()`,
+        which Starlette reconstructs from the `Host` header. A crafted `Host` could
+        therefore make the auth gate evaluate a different route from the one FastAPI
+        dispatched.\n \n**Most deployments are not affected.** The bypass is blocked
+        by any upstream layer that validates or normalizes `Host`, such as:\n\n- a
+        CDN or WAF, such as Cloudflare\n - a reverse proxy with `server_name` allowlists\n-
+        a host-based load balancer\n\n **LiteLLM Cloud customers are not affected.**\n\n###
+        Patches\n\nFixed in **`1.84.0`**. Upgrade to `1.84.0` or later. No configuration
+        change is required.\n\n### Workarounds\n \nIf upgrading is not immediately
+        possible, place the proxy behind an upstream component that validates or normalizes
+        the `Host` header before forwarding (a CDN/WAF, a reverse proxy with explicit
+        `server_name` allowlists, or a cloud load balancer with host-based routing
+        rules), or otherwise restrict network access to the proxy listener.\n\n ###
+        References\n\n- Patched release: [`v1.84.0`](https://github.com/BerriAI/litellm/releases/tag/v1.84.0)\n
+        \n**Discovery Credit**: Le The Thang (KCSC) and Kim Ngoc Chung (One Mount
+        Group)", "aliases": ["CVE-2026-49468", "GHSA-4xpc-pv4p-pm3w"], "modified":
+        "2026-07-01T20:22:56.295059Z", "published": "2026-06-29T11:50:52.648950Z",
+        "references": [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-4xpc-pv4p-pm3w"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.84.0"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-4xpc-pv4p-pm3w"}, {"type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-49468"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H"}]},
+        {"id": "PYSEC-2026-389", "summary": "litellm vulnerable to remote code execution
+        based on using eval unsafely", "details": "BerriAI/litellm version v1.35.8
+        contains a vulnerability where an attacker can achieve remote code execution.
+        The vulnerability exists in the `add_deployment` function, which decodes and
+        decrypts environment variables from base64 and assigns them to `os.environ`.
+        An attacker can exploit this by sending a malicious payload to the `/config/update`
+        endpoint, which is then processed and executed by the server when the `get_secret`
+        function is triggered. This requires the server to use Google KMS and a database
+        to store a model.", "aliases": ["CVE-2024-5751", "GHSA-gppg-gqw8-wh9g"], "modified":
+        "2026-07-01T20:22:56.345088Z", "published": "2026-06-29T11:50:41.762215Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-5751"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/4228"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/commit/fcea4c22ad96b24436f196ae709f71932e84b0b8"},
+        {"type": "PACKAGE", "url": "https://github.com/berriai/litellm"}, {"type":
+        "WEB", "url": "https://huntr.com/bounties/ae623c2f-b64b-4245-9ed4-f13a0a5824ce"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-gppg-gqw8-wh9g"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"}]},
+        {"id": "PYSEC-2026-390", "summary": "LiteLLM: Authentication bypass via OIDC
+        userinfo cache key collision", "details": "###  Impact\n\nWhen JWT authentication
+        is enabled (`enable_jwt_auth: true`), the OIDC userinfo cache uses `token[:20]`
+        as the cache key. JWT headers produced by the same signing algorithm generate
+        identical first 20 characters.\n\nThis configuration option is not enabled
+        by default. **Most instances are not affected.**\n\nAn unauthenticated attacker
+        can craft a token whose first 20 characters match a legitimate user''s cached
+        token. On cache hit, the attacker inherits the legitimate user''s identity
+        and permissions. This affects deployments with JWT/OIDC authentication enabled.\n\n###  Patches\n
+        \nFixed in v1.83.0. The cache key now uses the full hash of the JWT token.\n\n###  Workarounds\n\nDisable
+        OIDC userinfo caching by setting the cache TTL to 0, or disable JWT authentication
+        entirely.", "aliases": ["CVE-2026-35030", "GHSA-jjhc-v7c2-5hh6"], "modified":
+        "2026-07-01T20:22:56.400828Z", "published": "2026-06-29T11:50:47.498250Z",
+        "references": [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-jjhc-v7c2-5hh6"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35030"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-jjhc-v7c2-5hh6"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N"}]},
+        {"id": "PYSEC-2026-391", "summary": "LiteLLM has SQL Injection in Proxy API
+        key verification", "details": "### Impact\n\nA database query used during
+        proxy API key checks mixed the caller-supplied key value into the query text
+        instead of passing it as a separate parameter. An unauthenticated attacker
+        could send a specially crafted `Authorization` header to any LLM API route
+        (for example `POST /chat/completions`) and reach this query through the proxy''s
+        error-handling path.\n\nAn attacker could read data from the proxy''s database
+        and may be able to modify it, leading to unauthorised access to the proxy
+        and the credentials it manages.\n\n### Patches\n\nFixed in **`1.83.7`**. The
+        caller-supplied value is now always passed to the database as a separate parameter.
+        Upgrade to `1.83.7` or later.\n\n### Workarounds\n\nIf upgrading is not immediately
+        possible, set `disable_error_logs: true` under `general_settings`. This removes
+        the path through which unauthenticated input reaches the vulnerable query.\n\n###
+        References\n\n- Patched release: [`v1.83.7-stable`](https://github.com/BerriAI/litellm/releases/tag/v1.83.7-stable)\n
+        \n**Discovery Credit**: Tencent YunDing Security Lab", "aliases": ["CVE-2026-42208",
+        "GHSA-r75f-5x8p-qvmc"], "modified": "2026-07-01T20:22:56.429351Z", "published":
+        "2026-06-29T11:50:45.645996Z", "references": [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-r75f-5x8p-qvmc"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42208"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/releases/tag/v1.83.7-stable"},
+        {"type": "WEB", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-42208"},
+        {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-r75f-5x8p-qvmc"}], "schema_version":
+        "1.7.5", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"}]},
+        {"id": "PYSEC-2026-4066", "summary": "LiteLLM: Authenticated SSRF and provider-credential
+        exfiltration via unvalidated request-body routing parameters", "details":
+        "### Impact\n\nAny authenticated LiteLLM proxy user could redirect an outbound
+        provider call to a destination they control and cause the proxy to send its
+        own configured provider credentials to that destination. The proxy''s request-body
+        validation was a denylist that did not cover every sensitive parameter and
+        did not inspect parameters nested inside other request fields, so a caller
+        could supply a routing or credential value that the proxy applied without
+        clearing the operator''s stored key. Any authenticated user could therefore
+        exfiltrate the operator''s upstream provider credentials and other configured
+        secrets, and perform Server-Side Request Forgery against internal services
+        reachable from the proxy.\n\n### Patches\n\nFixed in 1.96.2, 1.95.1, 1.94.3,
+        1.93.2, 1.92.2, 1.91.5, 1.90.7, 1.89.7, and 1.88.6.\n\n### Workarounds\n\nSet
+        `general_settings.allow_client_side_credentials` to `false` so callers cannot
+        override connection parameters, restrict proxy keys to trusted callers, and
+        block the affected parameters (`api_base`, `base_url`, `model_list`, `fallbacks`,
+        provider credential fields) at a reverse proxy or API gateway.", "aliases":
+        ["CVE-2026-84377", "GHSA-3cv6-jpf6-8222"], "modified": "2026-10-01T17:45:03.105462256Z",
+        "published": "2026-10-01T16:38:41.476323Z", "references": [{"type": "WEB",
+        "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-3cv6-jpf6-8222"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84377"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/36011"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/pull/36314"}, {"type": "WEB",
+        "url": "https://github.com/BerriAI/litellm/pull/36494"}, {"type": "WEB", "url":
+        "https://github.com/BerriAI/litellm/commit/473f72e63a9777d793fbbf57194d8ec4fb97bc1b"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/820f247a6abba55cd87d130bef7bba7be3b29d37"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/c898d341c02299cf2506d0d8e84cc67953043593"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-3cv6-jpf6-8222"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"}]},
+        {"id": "PYSEC-2026-4067", "summary": "LiteLLM: MCP Proxy Has Improper Authentication",
+        "details": "A weakness has been identified in BerriAI litellm up to 1.59.8.
+        Affected is the function UserAPIKeyAuth of the file litellm/proxy/_experimental/mcp_server/auth/user_api_key_auth_mcp.py
+        of the component MCP Proxy. Executing a manipulation can lead to improper
+        authentication. The attack may be launched remotely. The exploit has been
+        made available to the public and could be used for attacks. The vendor was
+        contacted early about this disclosure.", "aliases": ["CVE-2026-12773", "GHSA-4jcj-7x88-m979"],
+        "modified": "2026-10-01T17:45:04.682994395Z", "published": "2026-10-01T16:38:27.207433Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12773"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/commit/73869f0faf7d11ee21adcb5f91b8c33a340b6c2c"},
+        {"type": "WEB", "url": "https://access.redhat.com/security/cve/CVE-2026-12773"},
+        {"type": "WEB", "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2491112"},
+        {"type": "WEB", "url": "https://gist.github.com/YLChen-007/3cfaad10a69d7a15e4d4d458cb53309e"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-12773.json"},
+        {"type": "WEB", "url": "https://vuldb.com/cve/CVE-2026-12773"}, {"type": "WEB",
+        "url": "https://vuldb.com/submit/811282"}, {"type": "WEB", "url": "https://vuldb.com/vuln/372515"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372515/cti"}, {"type": "PACKAGE",
+        "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY", "url": "https://github.com/advisories/GHSA-4jcj-7x88-m979"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "PYSEC-2026-4068", "summary": "LiteLLM: Admin Key Handler Has Improper
+        Authorization", "details": "A vulnerability was determined in BerriAI litellm
+        up to 1.63.1. The impacted element is an unknown function of the file litellm/proxy/management_endpoints/key_management_endpoints.py
+        of the component Admin Key Handler. This manipulation causes improper authorization.
+        The attack can be initiated remotely. The exploit has been publicly disclosed
+        and may be utilized. The vendor was contacted early about this disclosure.",
+        "aliases": ["CVE-2026-12770", "GHSA-6qr3-3g89-m4jj"], "modified": "2026-10-01T17:45:02.014317477Z",
+        "published": "2026-10-01T16:38:26.661189Z", "references": [{"type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12770"}, {"type": "WEB",
+        "url": "https://github.com/BerriAI/litellm/pull/23781"}, {"type": "WEB", "url":
+        "https://gist.github.com/YLChen-007/993c68152b2c770d53590f1684c755d4"}, {"type":
+        "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type": "WEB", "url":
+        "https://vuldb.com/cve/CVE-2026-12770"}, {"type": "WEB", "url": "https://vuldb.com/submit/811279"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372512"}, {"type": "WEB", "url":
+        "https://vuldb.com/vuln/372512/cti"}, {"type": "PACKAGE", "url": "https://pypi.org/project/litellm"},
+        {"type": "ADVISORY", "url": "https://github.com/advisories/GHSA-6qr3-3g89-m4jj"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "PYSEC-2026-4069", "summary": "BerriAI litellm has SSRF via Unvalidated
+        spec_path URL in MCP OpenAPI Spec Loader", "details": "A weakness has been
+        identified in BerriAI litellm up to 1.82.2. Affected by this vulnerability
+        is the function load_openapi_spec_async of the file litellm/proxy/_experimental/mcp_server/openapi_to_mcp_generator.py
+        of the component MCP OpenAPI Spec Loader. This manipulation of the argument
+        spec_path causes server-side request forgery. It is possible to initiate the
+        attack remotely. The exploit has been made available to the public and could
+        be used for attacks. The vendor was contacted early about this disclosure.",
+        "aliases": ["CVE-2026-12798", "GHSA-c693-x898-5g4h"], "modified": "2026-10-01T17:45:03.814303345Z",
+        "published": "2026-10-01T16:38:27.940190Z", "references": [{"type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12798"}, {"type": "WEB",
+        "url": "https://gist.github.com/YLChen-007/c1104c529975699ba347feedfbe02c5a"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://vuldb.com/cve/CVE-2026-12798"}, {"type": "WEB", "url":
+        "https://vuldb.com/submit/811290"}, {"type": "WEB", "url": "https://vuldb.com/vuln/372560"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372560/cti"}, {"type": "PACKAGE",
+        "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY", "url": "https://github.com/advisories/GHSA-c693-x898-5g4h"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "PYSEC-2026-4070", "summary": "LiteLLM Proxy has server-side request
+        forgery via the `user_config` request parameter", "details": "### Summary\nA
+        server-side request forgery in LiteLLM Proxy lets an authenticated caller
+        redirect the\nproxy''s outbound request to a host of their choosing by smuggling
+        an `api_base` inside the\n`user_config` request body, bypassing the existing
+        parameter guard.\n\n### Details\nLiteLLM Proxy validates request bodies with
+        `is_request_body_safe`, which blocks the\n`api_base` and `base_url` parameters
+        but does not cover `user_config`. The `user_config`\nobject is used to build
+        the outbound router for a request, so a caller can place an\n`api_base` inside
+        it and reach an arbitrary host. The guard only inspected the two\ntop-level
+        keys, so the same `api_base` nested inside `user_config` was never checked.\n\nExploitation
+        requires a valid virtual key.\n\n### Impact\nAn authenticated caller can make
+        the proxy issue server-side requests to internal or\nexternal hosts of their
+        choosing, reaching endpoints the caller cannot otherwise access.\n\n### Affected
+        / Patched\nAffected: `<= 1.83.8`\nPatched: `1.83.9`\n\n### Remediation\nUpgrade
+        to 1.83.9 or later (released 2026-04-17).", "aliases": ["CVE-2026-59823",
+        "GHSA-hx8v-g79f-8w5f"], "modified": "2026-10-01T17:45:05.570511919Z", "published":
+        "2026-10-01T16:38:32.470979Z", "references": [{"type": "WEB", "url": "https://github.com/BerriAI/litellm/security/advisories/GHSA-hx8v-g79f-8w5f"},
+        {"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-59823"},
+        {"type": "WEB", "url": "https://github.com/BerriAI/litellm/pull/25827"}, {"type":
+        "WEB", "url": "https://github.com/BerriAI/litellm/commit/47214be317f45a2d2ac08258362e0481411eb427"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "PACKAGE", "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY",
+        "url": "https://github.com/advisories/GHSA-hx8v-g79f-8w5f"}], "schema_version":
+        "1.9.0", "severity": [{"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:L/SI:N/SA:N"}]},
+        {"id": "PYSEC-2026-4071", "summary": "LiteLLM: SSO Debug Flow Has Improper
+        Authentication", "details": "A vulnerability was determined in BerriAI litellm
+        up to 1.82.2. This affects the function json.dumps of the file litellm/proxy/management_endpoints/ui_sso.py
+        of the component SSO Debug Flow. Executing a manipulation can lead to missing
+        authentication. The attack can be executed remotely. The exploit has been
+        publicly disclosed and may be utilized. The vendor was contacted early about
+        this disclosure.", "aliases": ["CVE-2026-12795", "GHSA-j37q-q7p9-vpwm"], "modified":
+        "2026-10-01T17:45:03.123853540Z", "published": "2026-10-01T16:38:27.380111Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12795"},
+        {"type": "WEB", "url": "https://gist.github.com/YLChen-007/9b13c75a3a73187a4082cc6df0b100d3"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://vuldb.com/cve/CVE-2026-12795"}, {"type": "WEB", "url":
+        "https://vuldb.com/submit/811286"}, {"type": "WEB", "url": "https://vuldb.com/vuln/372557"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372557/cti"}, {"type": "PACKAGE",
+        "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY", "url": "https://github.com/advisories/GHSA-j37q-q7p9-vpwm"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "PYSEC-2026-4072", "summary": "BerriAI litellm: UI User Enumeration
+        leads to System-Wide Information Disclosure", "details": "A security vulnerability
+        has been detected in BerriAI litellm up to 1.82.2. Affected by this issue
+        is the function ui_view_users of the file litellm/proxy/management_endpoints/internal_user_endpoints.py
+        of the component Incomplete Fix CVE-2025-0628. Such manipulation leads to
+        improper authorization. It is possible to launch the attack remotely. The
+        exploit has been disclosed publicly and may be used. The vendor was contacted
+        early about this disclosure.", "aliases": ["CVE-2026-12799", "GHSA-m2v5-74w2-qhcj"],
+        "modified": "2026-10-01T17:45:06.218523454Z", "published": "2026-10-01T16:38:27.758579Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12799"},
+        {"type": "WEB", "url": "https://gist.github.com/YLChen-007/3ace22e33e468d0166fe609c9fdf4184"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://vuldb.com/cve/CVE-2026-12799"}, {"type": "WEB", "url":
+        "https://vuldb.com/submit/811291"}, {"type": "WEB", "url": "https://vuldb.com/vuln/372561"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372561/cti"}, {"type": "PACKAGE",
+        "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY", "url": "https://github.com/advisories/GHSA-m2v5-74w2-qhcj"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "PYSEC-2026-4073", "summary": "LiteLLM: PROXY_ADMIN database API Key
+        Generator Has Insufficient Session Expiration", "details": "A security flaw
+        has been discovered in BerriAI litellm up to 1.82.2. This impacts the function
+        authenticate_user of the file litellm/proxy/auth/login_utils.py of the component
+        PROXY_ADMIN database API Key Generator. Performing a manipulation results
+        in session expiration. The attack may be initiated remotely. The exploit has
+        been released to the public and may be used for attacks. The vendor was contacted
+        early about this disclosure.", "aliases": ["CVE-2026-12772", "GHSA-mf52-j94g-746m"],
+        "modified": "2026-10-01T17:45:11.775346066Z", "published": "2026-10-01T16:38:26.872056Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12772"},
+        {"type": "WEB", "url": "https://gist.github.com/YLChen-007/39ed709ce322431658a05b951e91f278"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://vuldb.com/cve/CVE-2026-12772"}, {"type": "WEB", "url":
+        "https://vuldb.com/submit/811281"}, {"type": "WEB", "url": "https://vuldb.com/vuln/372514"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372514/cti"}, {"type": "PACKAGE",
+        "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY", "url": "https://github.com/advisories/GHSA-mf52-j94g-746m"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "PYSEC-2026-4074", "summary": "BerriAI litellm has Security Feature
+        Bypass in BannedKeywords and AzureContentSafety Guardrails via call_type Mismatch
+        on Async Endpoints", "details": "A security flaw has been discovered in BerriAI
+        litellm up to 1.82.5. Affected is the function async_pre_call_hook of the
+        file enterprise/enterprise_hooks/banned_keywords.py of the component Completions
+        Interface. The manipulation of the argument prompt results in incorrect authorization.
+        The attack may be performed from remote. The exploit has been released to
+        the public and may be used for attacks. The vendor was contacted early about
+        this disclosure.", "aliases": ["CVE-2026-12797", "GHSA-p897-vf7j-f5h8"], "modified":
+        "2026-10-01T17:45:12.788897601Z", "published": "2026-10-01T16:38:27.585513Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12797"},
+        {"type": "WEB", "url": "https://gist.github.com/YLChen-007/078179224f07cc4e39e4f141a18c817a"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://vuldb.com/cve/CVE-2026-12797"}, {"type": "WEB", "url":
+        "https://vuldb.com/submit/811288"}, {"type": "WEB", "url": "https://vuldb.com/vuln/372559"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372559/cti"}, {"type": "PACKAGE",
+        "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY", "url": "https://github.com/advisories/GHSA-p897-vf7j-f5h8"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "PYSEC-2026-4075", "summary": "LiteLLM: M2M JWT Handler Has Improper
+        Authorization", "details": "A vulnerability was identified in BerriAI litellm
+        up to 1.82.2. This affects an unknown function of the file litellm/proxy/auth/user_api_key_auth.py
+        of the component M2M JWT Handler. Such manipulation leads to improper authorization.
+        The attack can be launched remotely. A high complexity level is associated
+        with this attack. The exploitability is reported as difficult. The exploit
+        is publicly available and might be used. The vendor was contacted early about
+        this disclosure.", "aliases": ["CVE-2026-12771", "GHSA-qmf3-4767-5fg3"], "modified":
+        "2026-10-01T17:45:12.154411142Z", "published": "2026-10-01T16:38:27.039832Z",
+        "references": [{"type": "ADVISORY", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12771"},
+        {"type": "WEB", "url": "https://gist.github.com/YLChen-007/70e4e106527f74ddf17953ff0f6c248d"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://vuldb.com/cve/CVE-2026-12771"}, {"type": "WEB", "url":
+        "https://vuldb.com/submit/811280"}, {"type": "WEB", "url": "https://vuldb.com/vuln/372513"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372513/cti"}, {"type": "PACKAGE",
+        "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY", "url": "https://github.com/advisories/GHSA-qmf3-4767-5fg3"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:L"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"}]},
+        {"id": "PYSEC-2026-4076", "summary": "BerriAI litellm: SSO Login Does Not
+        Invalidate Previous UI Session Tokens", "details": "A vulnerability was identified
+        in BerriAI litellm up to 1.82.2. This impacts the function get_redirect_response_from_openid
+        of the file litellm/proxy/management_endpoints/ui_sso.py of the component
+        SSO Authentication Flow. The manipulation leads to session expiration. The
+        attack is possible to be carried out remotely. The exploit is publicly available
+        and might be used. The vendor was contacted early about this disclosure.",
+        "aliases": ["CVE-2026-12796", "GHSA-w2mh-qq9q-453x"], "modified": "2026-10-01T17:45:11.005923242Z",
+        "published": "2026-10-01T16:38:28.153399Z", "references": [{"type": "ADVISORY",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-12796"}, {"type": "WEB",
+        "url": "https://gist.github.com/YLChen-007/5fa8af12e1b183674d7ca96d852fb697"},
+        {"type": "PACKAGE", "url": "https://github.com/BerriAI/litellm"}, {"type":
+        "WEB", "url": "https://vuldb.com/cve/CVE-2026-12796"}, {"type": "WEB", "url":
+        "https://vuldb.com/submit/811287"}, {"type": "WEB", "url": "https://vuldb.com/vuln/372558"},
+        {"type": "WEB", "url": "https://vuldb.com/vuln/372558/cti"}, {"type": "PACKAGE",
+        "url": "https://pypi.org/project/litellm"}, {"type": "ADVISORY", "url": "https://github.com/advisories/GHSA-w2mh-qq9q-453x"}],
+        "schema_version": "1.9.0", "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L"},
+        {"type": "CVSS_V4", "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P"}]}]}'
+    headers:
+      Connection:
+      - close
+      alt-svc:
+      - h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+      content-type:
+      - application/json
+      date:
+      - Thu, 17 Dec 2026 21:20:19 GMT
+      grpc-message:
+      - ''
+      grpc-status:
+      - '0'
+      server:
+      - Google Frontend
+      traceparent:
+      - 00-53eb9ab5b4ed696575ea277e6f86b31a-853b2a809e281b9a-00
+      x-cloud-trace-context:
+      - 53eb9ab5b4ed696575ea277e6f86b31a/9600313762567953306
+      x-envoy-decorator-operation:
+      - ingress QueryAffected
+    status:
+      code: 200
+      message: OK
+version: 1

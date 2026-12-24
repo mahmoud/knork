@@ -1,0 +1,8 @@
+# Written by `knork lock bump`. Do not edit by hand.
+
+[upstream.bq]
+pin = "b96e69c5db7299e56182d8bde21d3c76e1d8f24d"
+pin_tag = "2.0.0rc2"
+pin_date = "2026-09-29"
+synced_at = "2026-12-17"
+base = "a866503e4e1851248dd8343de9f64a474f81cb78"

@@ -1,0 +1,26 @@
+# Written by `knork lock bump`. Do not edit by hand.
+
+[upstream.anthropic-api]
+pin = ""
+pin_tag = ""
+pin_date = ""
+synced_at = "2026-12-17"
+
+[upstream.gemini-api]
+pin = ""
+pin_tag = ""
+pin_date = ""
+synced_at = "2026-12-17"
+
+[upstream.litellm]
+pin = "a6bac0cd02848d38d8f936271e6a6aa2810706ff"
+pin_tag = "v1.113.3"
+pin_date = "2026-12-11"
+synced_at = "2026-12-17"
+
+[[data]]
+upstream = "litellm"
+path = "model_prices_and_context_window.json"
+local = "app/src/app/model_prices.json"
+sha256 = ""
+commit = ""

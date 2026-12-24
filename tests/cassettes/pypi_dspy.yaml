@@ -1,0 +1,204 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Connection:
+      - close
+      Host:
+      - pypi.org
+      User-Agent:
+      - Python-urllib/3.12
+    method: GET
+    uri: https://pypi.org/pypi/dspy/json
+  response:
+    body:
+      string: '{"info": {"name": "dspy", "version": "3.5.1", "requires_dist": ["regex>=2023.10.3",
+        "tqdm>=4.66.1", "requests>=2.31.0", "certifi>=2026.10.19", "pydantic>=2.11.0",
+        "pyyaml>=6.0.1", "jsonschema>=4.0.0", "diskcache>=5.6.0", "json-repair>=0.54.2",
+        "anyio", "cachetools>=5.5.0", "cloudpickle>=3.1.2", "gepa<0.2.0,>=0.1.4; python_version
+        < \"3.15\"", "openai>=1.66.2; extra == \"openai\"", "anthropic<1.0.0,>=0.18.0;
+        extra == \"anthropic\"", "weaviate-client<4.22.0,>=4.5.4; extra == \"weaviate\"",
+        "mcp; python_version >= \"3.10\" and extra == \"mcp\"", "deno<3.0.0,>=2.9.9;
+        extra == \"deno\"", "langchain_core>=0.3.0; extra == \"langchain\"", "optuna>=3.4.0;
+        extra == \"optuna\"", "numpy>=1.26.0; extra == \"numpy\"", "litellm!=1.106.0,!=1.106.1,!=1.106.2,!=1.106.3,!=1.106.4,!=1.106.5,!=1.106.6,!=1.106.7,!=1.108.0,!=1.108.1,!=1.108.2,!=1.108.3,>=1.65.8;
+        extra == \"litellm\"", "tenacity>=8.2.3; extra == \"litellm\"", "pytest>=6.2.5;
+        extra == \"dev\"", "pytest-mock>=3.12.0; extra == \"dev\"", "pytest-asyncio>=0.26.0;
+        extra == \"dev\"", "pytest-xdist>=3.5.0; extra == \"dev\"", "pytest-codspeed<6,>=5.1.0;
+        extra == \"dev\"", "ruff>=0.3.0; extra == \"dev\"", "ty==0.0.89; extra ==
+        \"dev\"", "pre-commit>=3.7.0; extra == \"dev\"", "virtualenv>=21.14.12; extra
+        == \"dev\"", "pillow>=10.1.0; extra == \"dev\"", "datamodel_code_generator>=0.26.3;
+        extra == \"dev\"", "build>=1.0.3; extra == \"dev\"", "numpy>=1.26.0; extra
+        == \"dev\"", "openai>=1.66.2; extra == \"dev\"", "gepa<0.2.0,>=0.1.4; extra
+        == \"dev\"", "mcp>=1.2.0; python_version >= \"3.10\" and extra == \"test-extras\"",
+        "datasets>=2.14.6; extra == \"test-extras\"", "pandas>=2.1.1; extra == \"test-extras\"",
+        "optuna>=3.4.0; extra == \"test-extras\"", "langchain_core>=0.3.0; extra ==
+        \"test-extras\"", "numpy>=1.26.0; extra == \"test-extras\""]}, "releases":
+        {"0.0.1": [{"yanked": false}], "0.0.2": [{"yanked": false}], "0.0.3": [{"yanked":
+        false}], "0.1.3": [{"yanked": false}, {"yanked": false}], "0.1.4": [{"yanked":
+        false}, {"yanked": false}], "0.1.5": [{"yanked": false}, {"yanked": false}],
+        "2.5.1": [{"yanked": false}, {"yanked": false}], "2.5.10": [{"yanked": false},
+        {"yanked": false}], "2.5.11": [{"yanked": false}, {"yanked": false}], "2.5.12":
+        [{"yanked": false}, {"yanked": false}], "2.5.13": [{"yanked": false}, {"yanked":
+        false}], "2.5.14": [{"yanked": false}, {"yanked": false}], "2.5.15": [{"yanked":
+        false}, {"yanked": false}], "2.5.16": [{"yanked": false}, {"yanked": false}],
+        "2.5.17": [{"yanked": false}, {"yanked": false}], "2.5.18": [{"yanked": false},
+        {"yanked": false}], "2.5.19": [{"yanked": false}, {"yanked": false}], "2.5.2":
+        [{"yanked": false}, {"yanked": false}], "2.5.20": [{"yanked": false}, {"yanked":
+        false}], "2.5.21": [{"yanked": false}, {"yanked": false}], "2.5.22": [{"yanked":
+        false}, {"yanked": false}], "2.5.23": [{"yanked": false}, {"yanked": false}],
+        "2.5.24": [{"yanked": false}, {"yanked": false}], "2.5.25": [{"yanked": false},
+        {"yanked": false}], "2.5.26": [{"yanked": false}, {"yanked": false}], "2.5.27":
+        [{"yanked": false}, {"yanked": false}], "2.5.28": [{"yanked": false}, {"yanked":
+        false}], "2.5.29": [{"yanked": false}, {"yanked": false}], "2.5.3": [{"yanked":
+        false}, {"yanked": false}], "2.5.30": [{"yanked": false}, {"yanked": false}],
+        "2.5.31": [{"yanked": false}, {"yanked": false}], "2.5.32": [{"yanked": false},
+        {"yanked": false}], "2.5.33": [{"yanked": false}, {"yanked": false}], "2.5.34":
+        [{"yanked": false}, {"yanked": false}], "2.5.35": [{"yanked": false}, {"yanked":
+        false}], "2.5.36": [{"yanked": false}, {"yanked": false}], "2.5.37": [{"yanked":
+        false}, {"yanked": false}], "2.5.38": [{"yanked": false}, {"yanked": false}],
+        "2.5.39": [{"yanked": false}, {"yanked": false}], "2.5.4": [{"yanked": false},
+        {"yanked": false}], "2.5.40": [{"yanked": false}, {"yanked": false}], "2.5.41":
+        [{"yanked": false}, {"yanked": false}], "2.5.42": [{"yanked": false}, {"yanked":
+        false}], "2.5.43": [{"yanked": false}, {"yanked": false}], "2.5.5": [{"yanked":
+        false}, {"yanked": false}], "2.5.6": [{"yanked": false}, {"yanked": false}],
+        "2.5.7": [{"yanked": false}, {"yanked": false}], "2.5.8": [{"yanked": false},
+        {"yanked": false}], "2.5.9": [{"yanked": false}, {"yanked": false}], "2.6.0":
+        [{"yanked": false}, {"yanked": false}], "2.6.0rc1": [{"yanked": false}, {"yanked":
+        false}], "2.6.0rc11": [{"yanked": false}, {"yanked": false}], "2.6.0rc2":
+        [{"yanked": false}, {"yanked": false}], "2.6.0rc3": [{"yanked": false}, {"yanked":
+        false}], "2.6.0rc4": [{"yanked": false}, {"yanked": false}], "2.6.0rc5": [{"yanked":
+        true}, {"yanked": true}], "2.6.0rc6": [{"yanked": false}, {"yanked": false}],
+        "2.6.0rc7": [{"yanked": false}, {"yanked": false}], "2.6.0rc8": [{"yanked":
+        false}, {"yanked": false}], "2.6.1": [{"yanked": false}, {"yanked": false}],
+        "2.6.10": [{"yanked": false}, {"yanked": false}], "2.6.11": [{"yanked": false},
+        {"yanked": false}], "2.6.12": [{"yanked": false}, {"yanked": false}], "2.6.13":
+        [{"yanked": false}, {"yanked": false}], "2.6.14": [{"yanked": false}, {"yanked":
+        false}], "2.6.15": [{"yanked": false}, {"yanked": false}], "2.6.16": [{"yanked":
+        false}, {"yanked": false}], "2.6.17": [{"yanked": false}, {"yanked": false}],
+        "2.6.18": [{"yanked": false}, {"yanked": false}], "2.6.19": [{"yanked": false},
+        {"yanked": false}], "2.6.2": [{"yanked": false}, {"yanked": false}], "2.6.20":
+        [{"yanked": false}, {"yanked": false}], "2.6.21": [{"yanked": false}, {"yanked":
+        false}], "2.6.22": [{"yanked": false}, {"yanked": false}], "2.6.23": [{"yanked":
+        false}, {"yanked": false}], "2.6.24": [{"yanked": false}, {"yanked": false}],
+        "2.6.25": [{"yanked": true}, {"yanked": true}], "2.6.26": [{"yanked": true},
+        {"yanked": true}], "2.6.27": [{"yanked": false}, {"yanked": false}], "2.6.27a1":
+        [{"yanked": false}, {"yanked": false}], "2.6.3": [{"yanked": false}, {"yanked":
+        false}], "2.6.4": [{"yanked": false}, {"yanked": false}], "2.6.5": [{"yanked":
+        false}, {"yanked": false}], "2.6.6": [{"yanked": false}, {"yanked": false}],
+        "2.6.7": [{"yanked": true}, {"yanked": true}], "2.6.8": [{"yanked": false},
+        {"yanked": false}], "2.6.9": [{"yanked": false}, {"yanked": false}], "2.6.9rc1":
+        [{"yanked": false}, {"yanked": false}], "3.0.0": [{"yanked": false}, {"yanked":
+        false}], "3.0.0b1": [{"yanked": false}, {"yanked": false}], "3.0.0b2": [{"yanked":
+        false}, {"yanked": false}], "3.0.0b3": [{"yanked": false}, {"yanked": false}],
+        "3.0.0b4": [{"yanked": false}, {"yanked": false}], "3.0.1": [{"yanked": false},
+        {"yanked": false}], "3.0.2": [{"yanked": false}, {"yanked": false}], "3.0.3":
+        [{"yanked": false}, {"yanked": false}], "3.0.4": [{"yanked": false}, {"yanked":
+        false}], "3.0.4b1": [{"yanked": false}, {"yanked": false}], "3.0.4b2": [{"yanked":
+        false}, {"yanked": false}], "3.1.0": [{"yanked": false}, {"yanked": false}],
+        "3.1.0b1": [{"yanked": false}, {"yanked": false}], "3.1.2": [{"yanked": false},
+        {"yanked": false}], "3.1.3": [{"yanked": false}, {"yanked": false}], "3.2.0":
+        [{"yanked": false}, {"yanked": false}], "3.2.1": [{"yanked": false}, {"yanked":
+        false}], "3.3.0": [{"yanked": false}, {"yanked": false}], "3.3.0b1": [{"yanked":
+        false}, {"yanked": false}], "3.3.1": [{"yanked": false}, {"yanked": false}],
+        "3.4.0": [{"yanked": false}, {"yanked": false}], "3.4.0b1": [{"yanked": false},
+        {"yanked": false}], "3.4.1": [{"yanked": false}, {"yanked": false}], "3.5.0":
+        [{"yanked": false}, {"yanked": false}], "3.5.1": [{"yanked": false}, {"yanked":
+        false}]}, "urls": [{"packagetype": "bdist_wheel"}, {"packagetype": "sdist"}]}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Connection:
+      - close
+      Host:
+      - pypi.org
+      User-Agent:
+      - Python-urllib/3.12
+    method: GET
+    uri: https://pypi.org/pypi/dspy/3.5.0/json
+  response:
+    body:
+      string: '{"info": {"name": "dspy", "version": "3.5.0", "requires_dist": ["regex>=2023.10.3",
+        "orjson>=3.9.0", "tqdm>=4.66.1", "requests>=2.31.0", "certifi>=2026.10.19",
+        "pydantic>=2.11.0", "pyyaml>=6.0.1", "jsonschema>=4.0.0", "diskcache>=5.6.0",
+        "json-repair>=0.54.2", "anyio", "cachetools>=5.5.0", "cloudpickle>=3.1.2",
+        "gepa<0.2.0,>=0.1.4; python_version < \"3.15\"", "openai>=1.66.2; extra ==
+        \"openai\"", "anthropic<1.0.0,>=0.18.0; extra == \"anthropic\"", "weaviate-client<4.22.0,>=4.5.4;
+        extra == \"weaviate\"", "mcp; python_version >= \"3.10\" and extra == \"mcp\"",
+        "deno<3.0.0,>=2.4.5; extra == \"deno\"", "langchain_core>=0.3.0; extra ==
+        \"langchain\"", "optuna>=3.4.0; extra == \"optuna\"", "numpy>=1.26.0; extra
+        == \"numpy\"", "litellm!=1.106.0,!=1.106.1,!=1.106.2,!=1.106.3,!=1.106.4,!=1.106.5,!=1.106.6,!=1.106.7,!=1.108.0,!=1.108.1,!=1.108.2,!=1.108.3,>=1.65.8;
+        extra == \"litellm\"", "tenacity>=8.2.3; extra == \"litellm\"", "pytest>=6.2.5;
+        extra == \"dev\"", "pytest-mock>=3.12.0; extra == \"dev\"", "pytest-asyncio>=0.26.0;
+        extra == \"dev\"", "pytest-xdist>=3.5.0; extra == \"dev\"", "ruff>=0.3.0;
+        extra == \"dev\"", "ty==0.0.89; extra == \"dev\"", "pre-commit>=3.7.0; extra
+        == \"dev\"", "virtualenv>=21.14.12; extra == \"dev\"", "pillow>=10.1.0; extra
+        == \"dev\"", "datamodel_code_generator>=0.26.3; extra == \"dev\"", "build>=1.0.3;
+        extra == \"dev\"", "numpy>=1.26.0; extra == \"dev\"", "openai>=1.66.2; extra
+        == \"dev\"", "gepa<0.2.0,>=0.1.4; extra == \"dev\"", "mcp>=1.2.0; python_version
+        >= \"3.10\" and extra == \"test-extras\"", "datasets>=2.14.6; extra == \"test-extras\"",
+        "pandas>=2.1.1; extra == \"test-extras\"", "optuna>=3.4.0; extra == \"test-extras\"",
+        "langchain_core>=0.3.0; extra == \"test-extras\"", "numpy>=1.26.0; extra ==
+        \"test-extras\""]}, "releases": {}, "urls": [{"packagetype": "bdist_wheel"},
+        {"packagetype": "sdist"}]}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - application/json
+      Connection:
+      - close
+      Host:
+      - pypi.org
+      User-Agent:
+      - Python-urllib/3.12
+    method: GET
+    uri: https://pypi.org/pypi/dspy/3.4.1/json
+  response:
+    body:
+      string: '{"info": {"name": "dspy", "version": "3.4.1", "requires_dist": ["openai>=1.66.2",
+        "regex>=2023.10.3", "orjson>=3.9.0", "tqdm>=4.66.1", "requests>=2.31.0", "pydantic>=2.11.0",
+        "pyyaml>=6.0.1", "litellm>=1.65.8; python_version < \"3.15\"", "jsonschema>=4.0.0",
+        "diskcache>=5.6.0", "json-repair>=0.54.2", "tenacity>=8.2.3", "anyio", "cachetools>=5.5.0",
+        "cloudpickle>=3.1.2", "gepa[dspy]==0.1.4; python_version < \"3.15\"", "anthropic<1.0.0,>=0.18.0;
+        extra == \"anthropic\"", "typesafe-sdk<1.0.0,>=0.6.0; extra == \"typesafe\"",
+        "weaviate-client<4.22.0,>=4.5.4; extra == \"weaviate\"", "mcp; python_version
+        >= \"3.10\" and extra == \"mcp\"", "deno<3.0.0,>=2.4.5; extra == \"deno\"",
+        "langchain_core>=0.3.0; extra == \"langchain\"", "optuna>=3.4.0; extra ==
+        \"optuna\"", "numpy>=1.26.0; extra == \"numpy\"", "litellm>=1.65.8; extra
+        == \"litellm\"", "pytest>=6.2.5; extra == \"dev\"", "pytest-mock>=3.12.0;
+        extra == \"dev\"", "pytest-asyncio>=0.26.0; extra == \"dev\"", "pytest-xdist>=3.5.0;
+        extra == \"dev\"", "ruff>=0.3.0; extra == \"dev\"", "pre-commit>=3.7.0; extra
+        == \"dev\"", "pillow>=10.1.0; extra == \"dev\"", "datamodel_code_generator>=0.26.3;
+        extra == \"dev\"", "build>=1.0.3; extra == \"dev\"", "numpy>=1.26.0; extra
+        == \"dev\"", "fastapi<0.140.7; (sys_platform != \"win32\" and python_version
+        < \"3.14\") and extra == \"dev\"", "litellm>=1.65.8; (sys_platform == \"win32\"
+        or python_version >= \"3.14\") and extra == \"dev\"", "litellm[proxy]>=1.65.8;
+        (sys_platform != \"win32\" and python_version < \"3.14\") and extra == \"dev\"",
+        "gepa[dspy]==0.1.4; extra == \"dev\"", "mcp; python_version >= \"3.10\" and
+        extra == \"test-extras\"", "datasets>=2.14.6; extra == \"test-extras\"", "pandas>=2.1.1;
+        extra == \"test-extras\"", "optuna>=3.4.0; extra == \"test-extras\"", "langchain_core>=0.3.0;
+        extra == \"test-extras\"", "numpy>=1.26.0; extra == \"test-extras\""]}, "releases":
+        {}, "urls": [{"packagetype": "bdist_wheel"}, {"packagetype": "sdist"}]}'
+    headers:
+      Content-Type:
+      - application/json
+    status:
+      code: 200
+      message: OK
+version: 1

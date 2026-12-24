@@ -1,0 +1,10 @@
+{
+  "meta": {"format": 3, "version": "7.18.0"},
+  "files": {
+    "/venv/lib/python3.12/site-packages/litellm/main.py": {"executed_lines": [1, 2, 3, 10, 11], "missing_lines": [20]},
+    "/venv/lib/python3.12/site-packages/litellm/llms/gemini/chat/transformation.py": {"executed_lines": [1, 2, 3], "missing_lines": []},
+    "/venv/lib/python3.12/site-packages/litellm/proxy/proxy_server.py": {"executed_lines": [], "missing_lines": [1, 2]},
+    "/venv/lib/python3.12/site-packages/httpx/_client.py": {"executed_lines": [1, 2], "missing_lines": []}
+  },
+  "totals": {}
+}

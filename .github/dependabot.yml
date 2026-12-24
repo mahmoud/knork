@@ -1,0 +1,26 @@
+version: 2
+
+updates:
+  # Actions are pinned by hash with a `# vX.Y.Z` comment; one pull request a round.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: ci
+
+  # uv.lock pins the development tools; the Lockfile job checks each update.
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      dev-tools:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: chore

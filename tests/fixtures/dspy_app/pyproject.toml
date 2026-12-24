@@ -1,0 +1,11 @@
+[tool.poetry]
+name = "dspy-app"
+version = "0.1.0"
+description = "An application that calls litellm itself and gets it a second time through dspy."
+authors = []
+packages = [{include = "app"}]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+dspy-ai = "^3.0.0"
+litellm = "^1.86.2"

@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "commit": "f405c2c6772cb72755d7471f8a83ba8cf0a380a5",
+  "dirty": false,
+  "cmd": "python3 .knork/yllm/tools/inventory.py --upstream litellm=litellm --root app/src",
+  "upstreams": {
+    "litellm": {
+      "files": [
+        "app/src/app/llm.py",
+        "app/src/app/stt.py",
+        "app/src/app/test_llm.py"
+      ],
+      "test_files": [
+        "app/src/app/test_llm.py"
+      ],
+      "symbols": {
+        "APIConnectionError": {
+          "calls": [],
+          "refs": [
+            {
+              "path": "app/src/app/llm.py",
+              "line": 178
+            }
+          ]
+        },
+        "AuthenticationError": {
+          "calls": [
+            {
+              "path": "app/src/app/test_llm.py",
+              "line": 21,
+              "args": [
+                "message",
+                "llm_provider",
+                "model"
+              ],
+              "spread": false
+            }
+          ],
+          "refs": []
+        },
+        "ModelResponse": {
+          "calls": [
+            {
+              "path": "app/src/app/test_llm.py",
+              "line": 150,
+              "args": [
+                "choices"
+              ],
+              "spread": false
+            },
+            {
+              "path": "app/src/app/test_llm.py",
+              "line": 151,
+              "args": [
+                "choices",
+                "usage"
+              ],
+              "spread": false
+            }
+          ],
+          "refs": []
+        },
+        "ServiceUnavailableError": {
+          "calls": [
+            {
+              "path": "app/src/app/test_llm.py",
+              "line": 13,
+              "args": [
+                "message",
+                "llm_provider",
+                "model"
+              ],
+              "spread": false
+            }
+          ],
+          "refs": []
+        },
+        "Timeout": {
+          "calls": [],
+          "refs": [
+            {
+              "path": "app/src/app/llm.py",
+              "line": 178
+            }
+          ]
+        },
+        "acompletion": {
+          "calls": [
+            {
+              "path": "app/src/app/llm.py",
+              "line": 875,
+              "args": [
+                "stream",
+                "stream_options"
+              ],
+              "spread": true
+            }
+          ],
+          "refs": []
+        },
+        "completion": {
+          "calls": [
+            {
+              "path": "app/src/app/llm.py",
+              "line": 549,
+              "args": [],
+              "spread": true
+            },
+            {
+              "path": "app/src/app/llm.py",
+              "line": 680,
+              "args": [
+                "model",
+                "messages",
+                "api_key",
+                "max_tokens",
+                "timeout"
+              ],
+              "spread": true
+            },
+            {
+              "path": "app/src/app/stt.py",
+              "line": 200,
+              "args": [
+                "model",
+                "messages",
+                "api_key",
+                "max_tokens",
+                "timeout"
+              ],
+              "spread": true
+            },
+            {
+              "path": "app/src/app/test_llm.py",
+              "line": 371,
+              "args": [],
+              "spread": true
+            },
+            {
+              "path": "app/src/app/test_llm.py",
+              "line": 383,
+              "args": [],
+              "spread": true
+            }
+          ],
+          "refs": [
+            {
+              "path": "app/src/app/llm.py",
+              "line": 891
+            }
+          ]
+        },
+        "cost_per_token": {
+          "calls": [
+            {
+              "path": "app/src/app/llm.py",
+              "line": 407,
+              "args": [
+                "model",
+                "prompt_tokens",
+                "completion_tokens"
+              ],
+              "spread": false
+            }
+          ],
+          "refs": []
+        },
+        "get_max_tokens": {
+          "calls": [
+            {
+              "path": "app/src/app/llm.py",
+              "line": 442,
+              "args": [],
+              "spread": false
+            },
+            {
+              "path": "app/src/app/llm.py",
+              "line": 675,
+              "args": [],
+              "spread": false
+            },
+            {
+              "path": "app/src/app/llm.py",
+              "line": 801,
+              "args": [],
+              "spread": false
+            }
+          ],
+          "refs": []
+        },
+        "get_supported_openai_params": {
+          "calls": [
+            {
+              "path": "app/src/app/llm.py",
+              "line": 273,
+              "args": [
+                "model",
+                "custom_llm_provider"
+              ],
+              "spread": false
+            }
+          ],
+          "refs": []
+        },
+        "image_generation": {
+          "calls": [
+            {
+              "path": "app/src/app/llm.py",
+              "line": 615,
+              "args": [
+                "model",
+                "prompt",
+                "api_key",
+                "imageConfig",
+                "timeout"
+              ],
+              "spread": false
+            }
+          ],
+          "refs": []
+        },
+        "model_cost": {
+          "calls": [],
+          "refs": [
+            {
+              "path": "app/src/app/llm.py",
+              "line": 393
+            },
+            {
+              "path": "app/src/app/llm.py",
+              "line": 402
+            }
+          ]
+        },
+        "stream_chunk_builder": {
+          "calls": [
+            {
+              "path": "app/src/app/llm.py",
+              "line": 885,
+              "args": [
+                "messages"
+              ],
+              "spread": false
+            }
+          ],
+          "refs": []
+        },
+        "transcription": {
+          "calls": [
+            {
+              "path": "app/src/app/stt.py",
+              "line": 176,
+              "args": [
+                "model",
+                "file",
+                "api_key",
+                "timeout"
+              ],
+              "spread": true
+            }
+          ],
+          "refs": []
+        }
+      },
+      "executed": null
+    }
+  }
+}

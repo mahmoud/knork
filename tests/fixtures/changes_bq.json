@@ -1,0 +1,602 @@
+{
+  "upstreams": [
+    {
+      "id": "bq",
+      "git_dir": "/home/me/.cache/knork/git/github.com/LaunchPlatform/bq.git",
+      "pin": "a866503e4e1851248dd8343de9f64a474f81cb78",
+      "head": "b96e69c5db7299e56182d8bde21d3c76e1d8f24d",
+      "unmapped_count": 4,
+      "candidates": [
+        {
+          "id": "bq@20007e6a00d7",
+          "sha": "20007e6a00d71109366d3c1cfa243944df41eb49",
+          "pr": null,
+          "date": "2026-08-27",
+          "subject": "Migrate BeanQueue workers to asyncio SQLAlchemy and psycopg3",
+          "files": [
+            "bq/app.py",
+            "bq/cmds/create_tables.py",
+            "bq/cmds/process.py",
+            "bq/cmds/submit.py",
+            "bq/config.py",
+            "bq/db/session.py",
+            "bq/metrics.py",
+            "bq/processors/processor.py",
+            "bq/processors/registry.py",
+            "bq/processors/retry_policies.py",
+            "bq/services/dispatch.py",
+            "bq/services/worker.py",
+            "tests/acceptance/test_batch_and_wait_issue.py",
+            "tests/acceptance/test_process_cmd.py",
+            "tests/acceptance/test_realistic_integration.py",
+            "tests/acceptance/test_thread_executor.py",
+            "tests/acceptance/test_thread_executor_edge_cases.py",
+            "tests/conftest.py",
+            "tests/factories.py",
+            "tests/session.py",
+            "tests/unit/processors/test_processor.py",
+            "tests/unit/processors/test_registry.py",
+            "tests/unit/services/test_dispatch_service.py",
+            "tests/unit/services/test_worker_service.py",
+            "tests/unit/test_config.py",
+            "tests/unit/test_healthz.py",
+            "tests/unit/test_thread_executor.py",
+            "tests/unit/test_thread_executor_advanced.py"
+          ],
+          "capabilities": [
+            "dispatch",
+            "processors",
+            "worker"
+          ],
+          "tiers": [
+            "used"
+          ],
+          "touches_tests": true,
+          "tests_only": false,
+          "in_ledger": false,
+          "maturity": {
+            "age_days": 0,
+            "releases": 0,
+            "followups": 1,
+            "reverted": false
+          },
+          "applies": "conflict",
+          "conflicts": [
+            "bq/app.py",
+            "bq/config.py",
+            "bq/services/dispatch.py",
+            "tests/acceptance/test_batch_and_wait_issue.py",
+            "tests/acceptance/test_realistic_integration.py",
+            "tests/acceptance/test_thread_executor.py",
+            "tests/conftest.py",
+            "tests/unit/test_thread_executor.py",
+            "tests/unit/test_thread_executor_advanced.py"
+          ],
+          "overlaps": [
+            "bq/app.py",
+            "bq/config.py",
+            "bq/services/dispatch.py",
+            "tests/acceptance/test_batch_and_wait_issue.py",
+            "tests/acceptance/test_process_cmd.py",
+            "tests/acceptance/test_realistic_integration.py",
+            "tests/acceptance/test_thread_executor.py",
+            "tests/acceptance/test_thread_executor_edge_cases.py",
+            "tests/conftest.py",
+            "tests/unit/services/test_dispatch_service.py",
+            "tests/unit/test_thread_executor.py",
+            "tests/unit/test_thread_executor_advanced.py"
+          ],
+          "divergences": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5"
+          ],
+          "topic": null
+        },
+        {
+          "id": "bq@b4fe41625c67",
+          "sha": "b4fe41625c67207f21d9bebc2df05647d3371914",
+          "pr": null,
+          "date": "2026-08-27",
+          "subject": "Format code and relax sync-processor thread-name assertion",
+          "files": [
+            "bq/app.py",
+            "bq/processors/processor.py",
+            "tests/acceptance/fixtures/processors.py",
+            "tests/acceptance/fixtures/thread_processors.py",
+            "tests/acceptance/test_batch_and_wait_issue.py",
+            "tests/acceptance/test_realistic_integration.py",
+            "tests/acceptance/test_thread_executor.py",
+            "tests/acceptance/test_thread_executor_edge_cases.py",
+            "tests/conftest.py",
+            "tests/factories.py",
+            "tests/unit/services/test_worker_service.py",
+            "tests/unit/test_healthz.py",
+            "tests/unit/test_thread_executor.py",
+            "tests/unit/test_thread_executor_advanced.py"
+          ],
+          "capabilities": [
+            "processors",
+            "worker"
+          ],
+          "tiers": [
+            "used"
+          ],
+          "touches_tests": true,
+          "tests_only": false,
+          "in_ledger": false,
+          "maturity": {
+            "age_days": 0,
+            "releases": 0,
+            "followups": 2,
+            "reverted": false
+          },
+          "applies": "conflict",
+          "conflicts": [
+            "bq/app.py",
+            "bq/processors/processor.py",
+            "tests/acceptance/fixtures/thread_processors.py",
+            "tests/acceptance/test_batch_and_wait_issue.py",
+            "tests/acceptance/test_realistic_integration.py",
+            "tests/acceptance/test_thread_executor.py",
+            "tests/acceptance/test_thread_executor_edge_cases.py",
+            "tests/conftest.py",
+            "tests/factories.py",
+            "tests/unit/services/test_worker_service.py",
+            "tests/unit/test_healthz.py",
+            "tests/unit/test_thread_executor.py",
+            "tests/unit/test_thread_executor_advanced.py"
+          ],
+          "overlaps": [
+            "bq/app.py",
+            "tests/acceptance/fixtures/thread_processors.py",
+            "tests/acceptance/test_batch_and_wait_issue.py",
+            "tests/acceptance/test_realistic_integration.py",
+            "tests/acceptance/test_thread_executor.py",
+            "tests/acceptance/test_thread_executor_edge_cases.py",
+            "tests/conftest.py",
+            "tests/unit/test_thread_executor.py",
+            "tests/unit/test_thread_executor_advanced.py"
+          ],
+          "divergences": [
+            "D1",
+            "D2",
+            "D3",
+            "D4",
+            "D5"
+          ],
+          "topic": null
+        },
+        {
+          "id": "bq@1e6656546487",
+          "sha": "1e665654648778dd1ef49a14b4e513fa75758a4c",
+          "pr": null,
+          "date": "2026-08-28",
+          "subject": "Require AsyncSession for processor and registry process",
+          "files": [
+            "bq/processors/processor.py",
+            "bq/processors/registry.py",
+            "tests/unit/processors/test_processor.py",
+            "tests/unit/processors/test_registry.py"
+          ],
+          "capabilities": [
+            "processors"
+          ],
+          "tiers": [
+            "used"
+          ],
+          "touches_tests": true,
+          "tests_only": false,
+          "in_ledger": false,
+          "maturity": {
+            "age_days": 0,
+            "releases": 0,
+            "followups": 1,
+            "reverted": false
+          },
+          "applies": "conflict",
+          "conflicts": [
+            "bq/processors/processor.py",
+            "bq/processors/registry.py",
+            "tests/unit/processors/test_processor.py",
+            "tests/unit/processors/test_registry.py"
+          ],
+          "overlaps": [],
+          "divergences": [],
+          "topic": null
+        },
+        {
+          "id": "bq@2b06fdb22aba",
+          "sha": "2b06fdb22abab4d3bac9b6aecf23f1bec332b896",
+          "pr": null,
+          "date": "2026-08-28",
+          "subject": "Add end-to-end soak tests for asyncio workers",
+          "files": [
+            "tests/acceptance/fixtures/soak_processors.py",
+            "tests/acceptance/helpers.py",
+            "tests/acceptance/test_soak.py"
+          ],
+          "capabilities": [
+            "worker"
+          ],
+          "tiers": [
+            "used"
+          ],
+          "touches_tests": true,
+          "tests_only": true,
+          "in_ledger": false,
+          "maturity": {
+            "age_days": 0,
+            "releases": 0,
+            "followups": 0,
+            "reverted": false
+          },
+          "applies": "conflict",
+          "conflicts": [
+            "tests/acceptance/helpers.py"
+          ],
+          "overlaps": [],
+          "divergences": [
+            "D5"
+          ],
+          "topic": null
+        },
+        {
+          "id": "bq@c039e71db0dd",
+          "sha": "c039e71db0ddf4b7f8b794f4dd9d2edb9be29054",
+          "pr": null,
+          "date": "2026-08-28",
+          "subject": "Handle SIGTERM so workers drain work and reschedule on shutdown",
+          "files": [
+            "bq/app.py"
+          ],
+          "capabilities": [
+            "worker"
+          ],
+          "tiers": [
+            "used"
+          ],
+          "touches_tests": false,
+          "tests_only": false,
+          "in_ledger": false,
+          "maturity": {
+            "age_days": 0,
+            "releases": 0,
+            "followups": 0,
+            "reverted": false
+          },
+          "applies": "conflict",
+          "conflicts": [
+            "bq/app.py"
+          ],
+          "overlaps": [
+            "bq/app.py"
+          ],
+          "divergences": [
+            "D1",
+            "D2",
+            "D3",
+            "D4"
+          ],
+          "topic": null
+        },
+        {
+          "id": "bq@ff7516a57aaa",
+          "sha": "ff7516a57aaaf1d72a210f94314962331a085c41",
+          "pr": null,
+          "date": "2026-08-28",
+          "subject": "Add Docker Compose end-to-end tests for workers under load",
+          "files": [
+            "tests/acceptance/fixtures/soak_processors.py",
+            "tests/acceptance/helpers.py",
+            "tests/acceptance/test_soak.py",
+            "tests/e2e/Dockerfile",
+            "tests/e2e/__init__.py",
+            "tests/e2e/compose.yaml",
+            "tests/e2e/harness.py",
+            "tests/e2e/processors.py",
+            "tests/e2e/run.sh"
+          ],
+          "capabilities": [
+            "worker"
+          ],
+          "tiers": [
+            "used"
+          ],
+          "touches_tests": true,
+          "tests_only": true,
+          "in_ledger": false,
+          "maturity": {
+            "age_days": 0,
+            "releases": 0,
+            "followups": 0,
+            "reverted": false
+          },
+          "applies": "conflict",
+          "conflicts": [
+            "tests/acceptance/helpers.py"
+          ],
+          "overlaps": [],
+          "divergences": [
+            "D5"
+          ],
+          "topic": null
+        },
+        {
+          "id": "bq@433b862ff4d9",
+          "sha": "433b862ff4d934619ed2462083450ac2a328a0b1",
+          "pr": null,
+          "date": "2026-08-28",
+          "subject": "Wait for Compose workers to be healthy before running e2e harness",
+          "files": [
+            "tests/e2e/run.sh"
+          ],
+          "capabilities": [
+            "worker"
+          ],
+          "tiers": [
+            "used"
+          ],
+          "touches_tests": true,
+          "tests_only": true,
+          "in_ledger": false,
+          "maturity": {
+            "age_days": 0,
+            "releases": 0,
+            "followups": 0,
+            "reverted": false
+          },
+          "applies": "conflict",
+          "conflicts": [
+            "tests/e2e/run.sh"
+          ],
+          "overlaps": [],
+          "divergences": [],
+          "topic": null
+        },
+        {
+          "id": "bq@921567834308",
+          "sha": "921567834308ce30b20c7b9275bccb2b424d1393",
+          "pr": null,
+          "date": "2026-08-28",
+          "subject": "Reach Compose Postgres and healthz through published host ports",
+          "files": [
+            "tests/e2e/compose.yaml",
+            "tests/e2e/harness.py"
+          ],
+          "capabilities": [
+            "worker"
+          ],
+          "tiers": [
+            "used"
+          ],
+          "touches_tests": true,
+          "tests_only": true,
+          "in_ledger": false,
+          "maturity": {
+            "age_days": 0,
+            "releases": 0,
+            "followups": 0,
+            "reverted": false
+          },
+          "applies": "conflict",
+          "conflicts": [
+            "tests/e2e/compose.yaml",
+            "tests/e2e/harness.py"
+          ],
+          "overlaps": [],
+          "divergences": [],
+          "topic": null
+        },
+        {
+          "id": "bq@e89ee006132c",
+          "sha": "e89ee006132c0b425b2a7261e251507a085ad8c4",
+          "pr": null,
+          "date": "2026-08-28",
+          "subject": "Expire SQLAlchemy worker rows when asserting shutdown state",
+          "files": [
+            "tests/e2e/harness.py",
+            "tests/e2e/run.sh"
+          ],
+          "capabilities": [
+            "worker"
+          ],
+          "tiers": [
+            "used"
+          ],
+          "touches_tests": true,
+          "tests_only": true,
+          "in_ledger": false,
+          "maturity": {
+            "age_days": 0,
+            "releases": 0,
+            "followups": 0,
+            "reverted": false
+          },
+          "applies": "conflict",
+          "conflicts": [
+            "tests/e2e/harness.py",
+            "tests/e2e/run.sh"
+          ],
+          "overlaps": [],
+          "divergences": [],
+          "topic": null
+        },
+        {
+          "id": "bq@1516662d3e41",
+          "sha": "1516662d3e419afa10c32d10d8495ff8b3eff322",
+          "pr": null,
+          "date": "2026-08-28",
+          "subject": "Install image deps before copying e2e harness files",
+          "files": [
+            "tests/e2e/Dockerfile"
+          ],
+          "capabilities": [
+            "worker"
+          ],
+          "tiers": [
+            "used"
+          ],
+          "touches_tests": true,
+          "tests_only": true,
+          "in_ledger": false,
+          "maturity": {
+            "age_days": 0,
+            "releases": 0,
+            "followups": 0,
+            "reverted": false
+          },
+          "applies": "conflict",
+          "conflicts": [
+            "tests/e2e/Dockerfile"
+          ],
+          "overlaps": [],
+          "divergences": [],
+          "topic": null
+        },
+        {
+          "id": "bq@1d612109f6f3",
+          "sha": "1d612109f6f36b30ef6b9fe9db619bfa8fb1cca1",
+          "pr": null,
+          "date": "2026-08-28",
+          "subject": "Run Compose e2e tests with pytest instead of a bash harness",
+          "files": [
+            "tests/e2e/Dockerfile",
+            "tests/e2e/compose.yaml",
+            "tests/e2e/conftest.py",
+            "tests/e2e/harness.py",
+            "tests/e2e/helpers.py",
+            "tests/e2e/run.sh",
+            "tests/e2e/test_compose.py"
+          ],
+          "capabilities": [
+            "worker"
+          ],
+          "tiers": [
+            "used"
+          ],
+          "touches_tests": true,
+          "tests_only": true,
+          "in_ledger": false,
+          "maturity": {
+            "age_days": 0,
+            "releases": 0,
+            "followups": 0,
+            "reverted": false
+          },
+          "applies": "conflict",
+          "conflicts": [
+            "tests/e2e/Dockerfile",
+            "tests/e2e/compose.yaml"
+          ],
+          "overlaps": [],
+          "divergences": [],
+          "topic": null
+        },
+        {
+          "id": "bq@f9cab7356c0f",
+          "sha": "f9cab7356c0fd9b9232b5ba9bf9ac4223bf7a108",
+          "pr": null,
+          "date": "2026-08-28",
+          "subject": "Keep docker kill/stop from printing container ids into pytest output",
+          "files": [
+            "tests/e2e/helpers.py"
+          ],
+          "capabilities": [
+            "worker"
+          ],
+          "tiers": [
+            "used"
+          ],
+          "touches_tests": true,
+          "tests_only": true,
+          "in_ledger": false,
+          "maturity": {
+            "age_days": 0,
+            "releases": 0,
+            "followups": 0,
+            "reverted": false
+          },
+          "applies": "conflict",
+          "conflicts": [
+            "tests/e2e/helpers.py"
+          ],
+          "overlaps": [],
+          "divergences": [],
+          "topic": null
+        },
+        {
+          "id": "bq@1323a913d6b2",
+          "sha": "1323a913d6b23b495d3db8292d3d123c0f84508b",
+          "pr": null,
+          "date": "2026-08-30",
+          "subject": "Remove leftover healthz debug print from acceptance fixtures",
+          "files": [
+            "tests/acceptance/fixtures/processors.py"
+          ],
+          "capabilities": [
+            "worker"
+          ],
+          "tiers": [
+            "used"
+          ],
+          "touches_tests": true,
+          "tests_only": true,
+          "in_ledger": false,
+          "maturity": {
+            "age_days": 0,
+            "releases": 0,
+            "followups": 0,
+            "reverted": false
+          },
+          "applies": "conflict",
+          "conflicts": [
+            "tests/acceptance/fixtures/processors.py"
+          ],
+          "overlaps": [],
+          "divergences": [
+            "D5"
+          ],
+          "topic": null
+        },
+        {
+          "id": "bq@4c5a7acf9ed8",
+          "sha": "4c5a7acf9ed82ecbb686c582823dbf9e58031ad5",
+          "pr": null,
+          "date": "2026-09-29",
+          "subject": "Fix task id expired issue",
+          "files": [
+            "bq/processors/processor.py",
+            "tests/unit/processors/test_processor.py"
+          ],
+          "capabilities": [
+            "processors"
+          ],
+          "tiers": [
+            "used"
+          ],
+          "touches_tests": true,
+          "tests_only": false,
+          "in_ledger": false,
+          "maturity": {
+            "age_days": 0,
+            "releases": 0,
+            "followups": 0,
+            "reverted": false
+          },
+          "applies": "conflict",
+          "conflicts": [
+            "bq/processors/processor.py",
+            "tests/unit/processors/test_processor.py"
+          ],
+          "overlaps": [],
+          "divergences": [],
+          "topic": null
+        }
+      ],
+      "data": []
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+[project]
+name = "knork"
+version = "2026.12.0"
+description = "knork lets you fork, vendor, and agentically maintain a derived dependency."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Mahmoud Hashemi", email = "mahmoud@hatnote.com"}]
+requires-python = ">=3.11"
+dependencies = ["face>=26.0.1"]
+keywords = ["dependencies", "fork", "vendoring", "agents", "maintenance"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.scripts]
+knork = "knork.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mahmoud/knork"
+Documentation = "https://github.com/mahmoud/knork/tree/master/docs"
+Issues = "https://github.com/mahmoud/knork/issues"
+
+[tool.poetry]
+packages = [{include = "knork", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = ["pytest", "pytest-xdist", "vcrpy", "coverage"]
+docs = ["sphinx", "sphinx_rtd_theme", "myst-parser"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

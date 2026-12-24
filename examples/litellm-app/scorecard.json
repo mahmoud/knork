@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "runs": [
+    {
+      "date": "2026-12-16",
+      "note": "litellm 1.113.3 in the application's api container; import time ranged 1400 to 1800 ms, recorded as 1600.",
+      "upstream": {
+        "import_ms": 1600,
+        "import_rss_mb": 245,
+        "modules_loaded": 2908,
+        "installed_mb": null,
+        "exclusive_deps": null
+      },
+      "derived": null,
+      "errors": {},
+      "ratios": null,
+      "targets": [
+        {"metric": "import_rss_mb", "max_ratio": 0.35, "ratio": null, "ok": null}
+      ]
+    }
+  ]
+}

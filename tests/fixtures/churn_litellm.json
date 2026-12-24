@@ -1,0 +1,137 @@
+{
+  "upstreams": [
+    {
+      "id": "litellm",
+      "url": "https://github.com/BerriAI/litellm",
+      "pin": "a6bac0cd02848d38d8f936271e6a6aa2810706ff",
+      "head": "c2e1b9404ffb6fd1e267c01ee6ab35ab9a4a096f",
+      "releases_per_month": 22.2,
+      "last_release": {
+        "tag": "v1.113.6",
+        "date": "2026-12-16"
+      },
+      "areas": [
+        {
+          "capability": "chat.json_schema",
+          "tier": "used",
+          "path": null,
+          "commits_6mo": 413,
+          "commits_12mo": 645,
+          "commits_since_pin": 32,
+          "test_files": 31,
+          "authors_90d": 54
+        },
+        {
+          "capability": "chat.tools",
+          "tier": "used",
+          "path": null,
+          "commits_6mo": 331,
+          "commits_12mo": 544,
+          "commits_since_pin": 27,
+          "test_files": 0,
+          "authors_90d": 52
+        },
+        {
+          "capability": "chat.stream",
+          "tier": "used",
+          "path": null,
+          "commits_6mo": 331,
+          "commits_12mo": 544,
+          "commits_since_pin": 27,
+          "test_files": 0,
+          "authors_90d": 52
+        },
+        {
+          "capability": "chat.vision",
+          "tier": "used",
+          "path": null,
+          "commits_6mo": 331,
+          "commits_12mo": 544,
+          "commits_since_pin": 27,
+          "test_files": 0,
+          "authors_90d": 52
+        },
+        {
+          "capability": "usage",
+          "tier": "used",
+          "path": null,
+          "commits_6mo": 335,
+          "commits_12mo": 546,
+          "commits_since_pin": 28,
+          "test_files": 0,
+          "authors_90d": 52
+        },
+        {
+          "capability": "stt",
+          "tier": "used",
+          "path": null,
+          "commits_6mo": 26,
+          "commits_12mo": 26,
+          "commits_since_pin": 1,
+          "test_files": 5,
+          "authors_90d": 6
+        },
+        {
+          "capability": "image",
+          "tier": "used",
+          "path": null,
+          "commits_6mo": 35,
+          "commits_12mo": 50,
+          "commits_since_pin": 4,
+          "test_files": 9,
+          "authors_90d": 13
+        },
+        {
+          "capability": "pricing",
+          "tier": "used",
+          "path": null,
+          "commits_6mo": 318,
+          "commits_12mo": 390,
+          "commits_since_pin": 16,
+          "test_files": 16,
+          "authors_90d": 41
+        },
+        {
+          "capability": "limits",
+          "tier": "used",
+          "path": null,
+          "commits_6mo": 17,
+          "commits_12mo": 26,
+          "commits_since_pin": 2,
+          "test_files": 0,
+          "authors_90d": 6
+        },
+        {
+          "capability": "errors",
+          "tier": "used",
+          "path": null,
+          "commits_6mo": 110,
+          "commits_12mo": 138,
+          "commits_since_pin": 7,
+          "test_files": 0,
+          "authors_90d": 30
+        },
+        {
+          "capability": "prompt_caching",
+          "tier": "reserved",
+          "path": null,
+          "commits_6mo": 58,
+          "commits_12mo": 71,
+          "commits_since_pin": 5,
+          "test_files": 2,
+          "authors_90d": 19
+        }
+      ],
+      "totals": {
+        "used": {
+          "commits_12mo": 1136,
+          "test_files": 61
+        },
+        "reserved": {
+          "commits_12mo": 71,
+          "test_files": 2
+        }
+      }
+    }
+  ]
+}
