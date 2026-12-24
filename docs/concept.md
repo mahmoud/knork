@@ -577,9 +577,7 @@ has `.github/FUNDING.yml`.
 
 ## Name
 
-On 2026-12-17 `knork` is free on PyPI and crates.io
-(`https://pypi.org/pypi/knork/json` and
-`https://crates.io/api/v1/crates/knork` return 404). npm has an unrelated
-forwarding package last published in 2022. KNORK is a registered flatware
+The PyPI package `knork` is this project. npm has an unrelated forwarding
+package of that name, last published in 2022. KNORK is a registered flatware
 trademark (https://www.knork.net/), a different class of goods; this
 project is unrelated to it.
