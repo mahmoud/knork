@@ -381,7 +381,10 @@ in mind.
   used paths (sibling directories, parameters of the called functions the
   app does not pass yet). Ask: "anything here you expect to want soon?"
   Each one needs a `why`: the expected use. Reserved capabilities are
-  tracked, not built. Default: none.
+  tracked, not built. Default: none. With checkboxes, say what each state
+  does: checked, its upstream changes are listed in every sync and
+  nothing is built; unchecked, it is neither watched nor built. Neither
+  one builds it: that is what `used` means.
 - **Exclusions.** Propose from upstream areas that no import and no
   executed line reaches, each with a reason. A subdirectory under a
   different license from the rest of the upstream goes here. For each
